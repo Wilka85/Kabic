@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация сотрудника</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #eaeaea;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        
+        .login-header .logo {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        
+        .login-header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .text-logo {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+
+
+        
+        .login-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 0;
+        }
+        
+        .login-body {
+            padding: 30px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .input-group-text {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+        }
+        
+        .form-control:focus {
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 0.25rem rgba(30, 60, 114, 0.15);
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(135deg, #172b4d 0%, #1e3c72 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.2);
+        }
+        
+        .btn-eye {
+            background-color: transparent;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+        
+        .btn-eye:hover {
+            color: #1e3c72;
+        }
+        
+        .demo-credentials {
+            background-color: #f8f9fa;
+            border-left: 4px solid #1e3c72;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 25px;
+        }
+        
+        .demo-credentials h6 {
+            color: #1e3c72;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .demo-text {
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .alert {
+            border-radius: 8px;
+        }
+        
+        #error-alert {
+            display: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+        
+        .quick-login-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .quick-login-btn:hover {
+            background: linear-gradient(135deg, #218838, #1e7e34);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+
+                    <div class="text-logo">
+                        ОАО Кидма тек
+                    </div>
+
+                    <h1>Корпоративный портал</h1>
+                    <p>Вход в личный кабинет сотрудника</p>
+                </div>
+                
+                <div class="login-body">
+                    <div id="error-alert" class="alert alert-danger fade-in" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        <span id="error-text">Неверные учетные данные</span>
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="mb-4">
+                            <label for="fullname" class="form-label">
+                                <i class="fas fa-user me-1"></i> ФИО сотрудника
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-id-card"></i>
+                                </span>
+                                <input type="text" class="form-control" id="fullname" 
+                                       placeholder="Введите ваше полное имя" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="employee-number" class="form-label">
+                                <i class="fas fa-id-badge me-1"></i> Табельный номер
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-hashtag"></i>
+                                </span>
+                                <input type="text" class="form-control" id="employee-number" 
+                                       placeholder="Введите табельный номер" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock me-1"></i> Пароль
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-key"></i>
+                                </span>
+                                <input type="password" class="form-control" id="password" 
+                                       placeholder="Введите пароль" required>
+                                <button class="btn-eye" type="button" id="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-login" id="login-btn">
+                                <i class="fas fa-sign-in-alt me-2"></i> Войти в систему
+                            </button>
+                        </div>
+                        
+                        <div class="demo-credentials mt-4">
+                            <h6>Тестовые данные для входа:</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <small>ФИО:</small><br>
+                                    <span class="demo-text">Иванов Иван Иванович</span>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <small>Табельный номер:</small><br>
+                                    <span class="demo-text">EMP001</span>
+                                </div>
+                                <div class="col-md-12">
+                                    <small>Пароль:</small><br>
+                                    <span class="demo-text">password123</span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2025 Корпоративный портал. Все права защищены.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы DOM
+            const loginForm = document.getElementById('login-form');
+            const togglePasswordBtn = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('password');
+            const errorAlert = document.getElementById('error-alert');
+            const errorText = document.getElementById('error-text');
+            const loginBtn = document.getElementById('login-btn');
+            const quickLoginBtn = document.getElementById('quick-login-btn');
+            
+            // Тестовые учетные данные
+            const testUsers = [
+                {
+                    fullname: "Иванов Иван Иванович",
+                    employeeNumber: "EMP001",
+                    password: "password123"
+                },
+                {
+                    fullname: "Петрова Анна Сергеевна",
+                    employeeNumber: "EMP002",
+                    password: "password456"
+                },
+                {
+                    fullname: "Сидоров Алексей Владимирович",
+                    employeeNumber: "EMP003",
+                    password: "password789"
+                }
+            ];
+            
+            // Скрыть уведомление об ошибке при загрузке
+            errorAlert.style.display = 'none';
+            
+            // Функция скрытия/показа пароля
+            togglePasswordBtn.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+            });
+            
+            // Функция показа ошибки
+            function showError(message) {
+                errorText.textContent = message;
+                errorAlert.style.display = 'block';
+                errorAlert.classList.add('fade-in');
+                
+                // Автоматическое скрытие через 5 секунд
+                setTimeout(() => {
+                    errorAlert.style.display = 'none';
+                }, 5000);
+            }
+            
+            // Функция тряски формы
+            function shakeForm() {
+                loginForm.classList.add('shake');
+                setTimeout(() => {
+                    loginForm.classList.remove('shake');
+                }, 300);
+            }
+            
+            // Функция входа в систему
+            function loginUser(user) {
+                // Сохраняем данные пользователя
+                const userData = {
+                    ...user,
+                    lastLogin: new Date().toISOString(),
+                    sessionId: 'session_' + Math.random().toString(36).substr(2, 9)
+                };
+                
+                localStorage.setItem('employee_auth_data', JSON.stringify(userData));
+                
+                // Мгновенный переход в личный кабинет
+                window.location.href = 'dashboard.html';
+            }
+            
+            // Обработчик обычного входа
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fullname = document.getElementById('fullname').value.trim();
+                const employeeNumber = document.getElementById('employee-number').value.trim().toUpperCase();
+                const password = document.getElementById('password').value;
+                
+                // Проверка на пустые поля
+                if (!fullname || !employeeNumber || !password) {
+                    showError('Все поля обязательны для заполнения');
+                    shakeForm();
+                    return;
+                }
+                
+                // Поиск пользователя
+                const user = testUsers.find(u => 
+                    u.fullname.toLowerCase() === fullname.toLowerCase() &&
+                    u.employeeNumber === employeeNumber &&
+                    u.password === password
+                );
+                
+                if (user) {
+                    loginUser(user);
+                } else {
+                    showError('Неверные учетные данные. Проверьте ФИО, табельный номер и пароль.');
+                    shakeForm();
+                }
+            });
+            
+            // Обработчик быстрого входа
+            quickLoginBtn.addEventListener('click', function() {
+                // Автозаполняем поля первым тестовым пользователем
+                document.getElementById('fullname').value = testUsers[0].fullname;
+                document.getElementById('employee-number').value = testUsers[0].employeeNumber;
+                document.getElementById('password').value = testUsers[0].password;
+                
+                // Входим в систему
+                loginUser(testUsers[0]);
+            });
+            
+            // Автофокус на поле ФИО
+            document.getElementById('fullname').focus();
+        });
+    </script>
+</body>
+</html>

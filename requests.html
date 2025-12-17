@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки | Корпоративный портал</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="requests.css">
+</head>
+<body class="bg-light">
+    <!-- Top Navigation будет загружена из основного файла -->
+
+    <!-- Main Container -->
+    <div class="container-fluid">
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <div>
+                <h1 class="h2">
+                    <i class="bi bi-clipboard-check text-primary me-2"></i>
+                    Мои заявки
+                </h1>
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="fas fa-home me-1"></i> Главная
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">
+                            <i class="fas fa-user me-1"></i> Мои данные
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link active" href="requests.html">
+                            <i class="fas fa-user me-1"></i> Заявки
+                        </a>
+                    </li>
+                         
+                    
+                      <li class="nav-item">
+                        <a class="nav-link active" href="finance.html">
+                            <i class="fas fa-money-bill-wave me-1"></i> Мои финансы
+                        </a>
+                    </li>
+
+                  <li class="nav-item">
+                        <a class="nav-link active" href="time.html">
+                            <i class="fas fa-clock me-1"></i> Рабочее время
+                        </a>
+                    </li>
+                </ul>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="#" onclick="loadSection('dashboard')">Главная</a></li>
+                        <li class="breadcrumb-item active">Заявки</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="btn-toolbar mb-2 mb-md-0">
+                <div class="btn-group me-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary active filter-btn" data-filter="all">
+                        Все
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="active">
+                        Активные
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="completed">
+                        Завершенные
+                    </button>
+                </div>
+                <button class="btn btn-primary" id="new-request-btn">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Новая заявка
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon stat-icon-primary">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <h3 id="pending-count">0</h3>
+                        <p>На рассмотрении</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon stat-icon-success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <h3 id="approved-count">0</h3>
+                        <p>Одобренные</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon stat-icon-warning">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <h3 id="in-progress-count">0</h3>
+                        <p>В работе</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-card-icon stat-icon-info">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <h3 id="total-count">0</h3>
+                        <p>Всего заявок</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-access mb-4">
+            <a href="#" class="quick-access-item" data-type="vacation">
+                <i class="bi bi-sun"></i>
+                <span>Отпуск</span>
+            </a>
+            <a href="#" class="quick-access-item" data-type="sick">
+                <i class="bi bi-heart-pulse"></i>
+                <span>Больничный</span>
+            </a>
+            <a href="#" class="quick-access-item" data-type="business">
+                <i class="bi bi-briefcase"></i>
+                <span>Командировка</span>
+            </a>
+            <a href="#" class="quick-access-item" data-type="equipment">
+                <i class="bi bi-pc-display"></i>
+                <span>Оборудование</span>
+            </a>
+            <a href="#" class="quick-access-item" data-type="software">
+                <i class="bi bi-code-slash"></i>
+                <span>ПО</span>
+            </a>
+            <a href="#" class="quick-access-item" data-type="access">
+                <i class="bi bi-key"></i>
+                <span>Доступ</span>
+            </a>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control" id="search-requests" placeholder="Поиск по заявкам...">
+                    <button class="btn btn-outline-secondary" type="button" id="clear-search">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex justify-content-end gap-2">
+                    <select class="form-select form-select-sm w-auto" id="sort-requests">
+                        <option value="newest">Сначала новые</option>
+                        <option value="oldest">Сначала старые</option>
+                        <option value="priority">По приоритету</option>
+                        <option value="title">По названию</option>
+                    </select>
+                    <select class="form-select form-select-sm w-auto" id="filter-type">
+                        <option value="all">Все типы</option>
+                        <option value="vacation">Отпуск</option>
+                        <option value="sick">Больничный</option>
+                        <option value="business">Командировка</option>
+                        <option value="equipment">Оборудование</option>
+                        <option value="software">ПО</option>
+                        <option value="access">Доступ</option>
+                        <option value="repair">Ремонт</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requests Container -->
+        <div class="row" id="requests-container">
+            <!-- Requests will be loaded here -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="text-center py-5 d-none" id="empty-state">
+            <div class="mb-4">
+                <i class="bi bi-clipboard-check fs-1 text-muted"></i>
+            </div>
+            <h4 class="text-muted mb-3">Заявок пока нет</h4>
+            <p class="text-muted mb-4">Создайте свою первую заявку</p>
+            <button class="btn btn-primary" id="create-first-request">
+                <i class="bi bi-plus-circle me-1"></i>Создать заявку
+            </button>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="bi bi-activity me-2"></i>Последняя активность
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush" id="recent-activity">
+                    <!-- Recent activity will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Details Modal -->
+    <div class="modal fade" id="requestModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="requestModalTitle">
+                        <i class="bi bi-clipboard-plus me-2"></i>Новая заявка
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="requestForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="requestId">
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label for="requestTitle" class="form-label">Название заявки *</label>
+                                    <input type="text" class="form-control" id="requestTitle" required 
+                                           placeholder="Введите название заявки" maxlength="100">
+                                    <div class="form-text">Кратко опишите суть заявки</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="requestType" class="form-label">Тип заявки *</label>
+                                    <select class="form-select" id="requestType" required>
+                                        <option value="">Выберите тип</option>
+                                        <option value="vacation">Заявление на отпуск</option>
+                                        <option value="sick">Больничный лист</option>
+                                        <option value="business">Командировка</option>
+                                        <option value="equipment">Заявка на оборудование</option>
+                                        <option value="software">Заявка на ПО</option>
+                                        <option value="access">Заявка на доступ</option>
+                                        <option value="repair">Ремонт оборудования</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="requestDescription" class="form-label">Описание *</label>
+                                    <textarea class="form-control" id="requestDescription" rows="6" 
+                                              placeholder="Подробно опишите вашу заявку..." required></textarea>
+                                    <div class="form-text">Опишите детали, причины и необходимые действия</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="requestPriority" class="form-label">Приоритет *</label>
+                                    <select class="form-select" id="requestPriority" required>
+                                        <option value="low">Низкий</option>
+                                        <option value="medium" selected>Средний</option>
+                                        <option value="high">Высокий</option>
+                                        <option value="urgent">Срочный</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="requestDepartment" class="form-label">Отдел *</label>
+                                    <select class="form-select" id="requestDepartment" required>
+                                        <option value="">Выберите отдел</option>
+                                        <option value="it">IT отдел</option>
+                                        <option value="hr">HR отдел</option>
+                                        <option value="finance">Финансовый отдел</option>
+                                        <option value="admin">Администрация</option>
+                                        <option value="other">Другой</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Date Range for Vacation/Business -->
+                                <div class="mb-3 d-none" id="date-range-section">
+                                    <label class="form-label">Период</label>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <input type="date" class="form-control" id="startDate" 
+                                                   min="<?php echo date('Y-m-d'); ?>">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="date" class="form-control" id="endDate" 
+                                                   min="<?php echo date('Y-m-d'); ?>">
+                                        </div>
+                                    </div>
+                                    <div class="form-text">Укажите даты начала и окончания</div>
+                                </div>
+                                
+                                <!-- File Upload -->
+                                <div class="mb-3">
+                                    <label for="requestFiles" class="form-label">Прикрепленные файлы</label>
+                                    <input type="file" class="form-control" id="requestFiles" multiple>
+                                    <div class="form-text">Максимум 3 файла по 5MB каждый</div>
+                                    <div class="mt-2" id="file-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" class="btn btn-primary" id="saveRequestBtn">
+                            <i class="bi bi-send me-1"></i>Отправить заявку
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Request Modal -->
+    <div class="modal fade" id="viewRequestModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewRequestModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="viewRequestContent">
+                    <!-- Request content will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary" id="editRequestBtn">
+                        <i class="bi bi-pencil me-1"></i>Редактировать
+                    </button>
+                    <button type="button" class="btn btn-danger" id="cancelRequestBtn">
+                        <i class="bi bi-x-circle me-1"></i>Отменить заявку
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Status History -->
+    <div class="modal fade" id="statusHistoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-clock-history me-2"></i>История статусов
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="timeline" id="statusTimeline">
+                        <!-- Status history will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Requests JS -->
+    <script src="requests.js"></script>
+    
+    <script>
+    // Initialize requests system when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof RequestsSystem !== 'undefined') {
+            window.requestsSystem = new RequestsSystem();
+        }
+    });
+    </script>
+</body>
+</html>

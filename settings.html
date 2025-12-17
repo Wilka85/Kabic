@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки | Корпоративный портал</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center py-3 mb-4 border-bottom">
+            <div>
+                <h1 class="h3 mb-0">
+                    <i class="bi bi-gear text-primary me-2"></i>Настройки
+                </h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="dashboard.html">Главная</a></li>
+                        <li class="breadcrumb-item active">Настройки</li>
+                    </ol>
+                </nav>
+            </div>
+            <button class="btn btn-outline-secondary" onclick="window.history.back()">
+                <i class="bi bi-arrow-left me-1"></i>Назад
+            </button>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="avatar-lg bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                ИП
+                            </div>
+                            <div>
+                                <h6 class="mb-0" id="userName">Иван Петров</h6>
+                                <small class="text-muted" id="userPosition">Разработчик</small>
+                            </div>
+                        </div>
+                        
+                        <nav class="nav flex-column">
+                            <a class="nav-link active" href="#general" data-bs-toggle="tab">
+                                <i class="bi bi-sliders me-2"></i>Основные
+                            </a>
+                            <a class="nav-link" href="#profile" data-bs-toggle="tab">
+                                <i class="bi bi-person me-2"></i>Профиль
+                            </a>
+                            <a class="nav-link" href="#notifications" data-bs-toggle="tab">
+                                <i class="bi bi-bell me-2"></i>Уведомления
+                            </a>
+                            <a class="nav-link" href="#security" data-bs-toggle="tab">
+                                <i class="bi bi-shield-lock me-2"></i>Безопасность
+                            </a>
+                            <a class="nav-link" href="#appearance" data-bs-toggle="tab">
+                                <i class="bi bi-palette me-2"></i>Внешний вид
+                            </a>
+                            <a class="nav-link" href="#privacy" data-bs-toggle="tab">
+                                <i class="bi bi-eye me-2"></i>Приватность
+                            </a>
+                            <hr class="my-2">
+                            <a class="nav-link text-danger" href="#" onclick="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>Выйти
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <div class="tab-content">
+                    <!-- Основные настройки -->
+                    <div class="tab-pane fade show active" id="general">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-sliders me-2"></i>Основные настройки
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="generalForm">
+                                    <div class="mb-3">
+                                        <label for="language" class="form-label">Язык интерфейса</label>
+                                        <select class="form-select" id="language">
+                                            <option value="ru" selected>Русский</option>
+                                            <option value="be">Беларуский</option>
+                                            <option value="en">English</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="timezone" class="form-label">Часовой пояс</label>
+                                        <select class="form-select" id="timezone">
+                                            <option value="+3" selected>Минск (UTC+3)</option>
+                                            <option value="+2">Гродно (UTC+2)</option>
+                                            <option value="+3">Брест (UTC+3)</option>
+                                            <option value="+3">Гомель (UTC+3)</option>
+                                            <option value="+3">Могилев (UTC+3)</option>
+                                            <option value="+3">Витебск (UTC+3)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="dateFormat" class="form-label">Формат даты</label>
+                                        <select class="form-select" id="dateFormat">
+                                            <option value="dd.mm.yyyy" selected>ДД.ММ.ГГГГ</option>
+                                            <option value="yyyy-mm-dd">ГГГГ-ММ-ДД</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="currency" class="form-label">Валюта</label>
+                                        <select class="form-select" id="currency">
+                                            <option value="BYN" selected>Белорусский рубль (BYN)</option>
+                                            <option value="USD">Доллар США (USD)</option>
+                                            <option value="EUR">Евро (EUR)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="autoSave" checked>
+                                            <label class="form-check-label" for="autoSave">
+                                                Автосохранение форм
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="animations" checked>
+                                            <label class="form-check-label" for="animations">
+                                                Включить анимации
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Настройки профиля -->
+                    <div class="tab-pane fade" id="profile">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-person me-2"></i>Настройки профиля
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="profileForm">
+                                    <div class="mb-3">
+                                        <label for="displayName" class="form-label">Имя и фамилия</label>
+                                        <input type="text" class="form-control" id="displayName" value="Иван Петров">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="jobTitle" class="form-label">Должность</label>
+                                        <input type="text" class="form-control" id="jobTitle" value="Разработчик">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="department" class="form-label">Отдел</label>
+                                        <select class="form-select" id="department">
+                                            <option value="it" selected>IT отдел</option>
+                                            <option value="hr">HR отдел</option>
+                                            <option value="sales">Отдел продаж</option>
+                                            <option value="marketing">Маркетинг</option>
+                                            <option value="finance">Финансы</option>
+                                            <option value="production">Производство</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Телефон</label>
+                                        <input type="tel" class="form-control" id="phone" value="+375 (29) 123-45-67">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" value="ivan.petrov@company.by">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="city" class="form-label">Город</label>
+                                        <select class="form-select" id="city">
+                                            <option value="minsk" selected>Минск</option>
+                                            <option value="grodno">Гродно</option>
+                                            <option value="brest">Брест</option>
+                                            <option value="gomel">Гомель</option>
+                                            <option value="mogilev">Могилев</option>
+                                            <option value="vitebsk">Витебск</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary">Сохранить профиль</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Настройки уведомлений -->
+                    <div class="tab-pane fade" id="notifications">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-bell me-2"></i>Настройки уведомлений
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="notificationsForm">
+                                    <h6 class="mb-3">Email уведомления</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="emailTasks" checked>
+                                            <label class="form-check-label" for="emailTasks">
+                                                Новые задачи
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="emailRequests" checked>
+                                            <label class="form-check-label" for="emailRequests">
+                                                Обновления по заявкам
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="emailNews">
+                                            <label class="form-check-label" for="emailNews">
+                                                Новости компании
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="emailEvents">
+                                            <label class="form-check-label" for="emailEvents">
+                                                Корпоративные мероприятия
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3 mt-4">Push уведомления</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="pushMessages" checked>
+                                            <label class="form-check-label" for="pushMessages">
+                                                Личные сообщения
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="pushComments" checked>
+                                            <label class="form-check-label" for="pushComments">
+                                                Комментарии
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="pushMentions" checked>
+                                            <label class="form-check-label" for="pushMentions">
+                                                Упоминания
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="pushDeadlines" checked>
+                                            <label class="form-check-label" for="pushDeadlines">
+                                                Дедлайны задач
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3 mt-4">Частота уведомлений</h6>
+                                    
+                                    <div class="mb-3">
+                                        <select class="form-select" id="notificationFrequency">
+                                            <option value="immediate" selected>Немедленно</option>
+                                            <option value="hourly">Каждый час</option>
+                                            <option value="daily">Ежедневно</option>
+                                            <option value="weekly">Еженедельно</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <h6 class="mb-3 mt-4">Время уведомлений</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="row g-2">
+                                            <div class="col-6">
+                                                <label class="form-label">С</label>
+                                                <input type="time" class="form-control" id="notifyFrom" value="09:00">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label">До</label>
+                                                <input type="time" class="form-control" id="notifyTo" value="18:00">
+                                            </div>
+                                        </div>
+                                        <div class="form-text">Получать уведомления только в рабочее время</div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary mt-3">Сохранить настройки</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Настройки безопасности -->
+                    <div class="tab-pane fade" id="security">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-shield-lock me-2"></i>Безопасность
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="securityForm">
+                                    <h6 class="mb-3">Смена пароля</h6>
+                                    
+                                    <div class="mb-3">
+                                        <label for="currentPassword" class="form-label">Текущий пароль</label>
+                                        <input type="password" class="form-control" id="currentPassword">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="newPassword" class="form-label">Новый пароль</label>
+                                        <input type="password" class="form-control" id="newPassword">
+                                        <div class="form-text">Минимум 8 символов, включая цифры и буквы</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">Подтвердите пароль</label>
+                                        <input type="password" class="form-control" id="confirmPassword">
+                                    </div>
+                                    
+                                    <h6 class="mb-3 mt-4">Двухфакторная аутентификация</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="twoFactorAuth">
+                                            <label class="form-check-label" for="twoFactorAuth">
+                                                Включить 2FA
+                                            </label>
+                                        </div>
+                                        <div class="form-text">
+                                            Добавьте дополнительный уровень безопасности к вашему аккаунту
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3 mt-4">Активные сессии</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="session-list">
+                                            <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded">
+                                                <div>
+                                                    <small class="d-block fw-medium">Chrome • Windows</small>
+                                                    <small class="text-muted">Минск, BY • Сейчас</small>
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-danger" type="button" onclick="endSession(this)">Завершить</button>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+                                                <div>
+                                                    <small class="d-block fw-medium">Safari • iOS</small>
+                                                    <small class="text-muted">Гродно, BY • 2 часа назад</small>
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-danger" type="button" onclick="endSession(this)">Завершить</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <button type="submit" class="btn btn-primary">Обновить пароль</button>
+                                        <button type="button" class="btn btn-outline-danger" onclick="logoutAllSessions()">
+                                            Выйти со всех устройств
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Настройки внешнего вида -->
+                    <div class="tab-pane fade" id="appearance">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-palette me-2"></i>Внешний вид
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="appearanceForm">
+                                    <h6 class="mb-3">Тема оформления</h6>
+                                    
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-4">
+                                            <div class="theme-card" data-theme="light">
+                                                <div class="theme-preview bg-light border rounded p-4">
+                                                    <div class="mb-2">
+                                                        <div class="bg-primary text-white rounded p-2 mb-1"></div>
+                                                        <div class="bg-white border rounded p-2"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-check mt-2">
+                                                    <input class="form-check-input" type="radio" name="theme" id="themeLight" value="light" checked>
+                                                    <label class="form-check-label" for="themeLight">
+                                                        Светлая
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="theme-card" data-theme="dark">
+                                                <div class="theme-preview bg-dark border rounded p-4">
+                                                    <div class="mb-2">
+                                                        <div class="bg-primary text-white rounded p-2 mb-1"></div>
+                                                        <div class="bg-secondary rounded p-2"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-check mt-2">
+                                                    <input class="form-check-input" type="radio" name="theme" id="themeDark" value="dark">
+                                                    <label class="form-check-label" for="themeDark">
+                                                        Темная
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="theme-card" data-theme="auto">
+                                                <div class="theme-preview bg-gradient border rounded p-4">
+                                                    <div class="mb-2">
+                                                        <div class="bg-primary text-white rounded p-2 mb-1"></div>
+                                                        <div class="bg-white border rounded p-2"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-check mt-2">
+                                                    <input class="form-check-input" type="radio" name="theme" id="themeAuto" value="auto">
+                                                    <label class="form-check-label" for="themeAuto">
+                                                        Авто
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3">Акцентный цвет</h6>
+                                    
+                                    <div class="mb-4">
+                                        <div class="color-picker d-flex gap-2">
+                                            <div class="color-option bg-primary active" data-color="primary"></div>
+                                            <div class="color-option bg-success" data-color="success"></div>
+                                            <div class="color-option bg-info" data-color="info"></div>
+                                            <div class="color-option bg-warning" data-color="warning"></div>
+                                            <div class="color-option bg-danger" data-color="danger"></div>
+                                            <div class="color-option bg-purple" data-color="purple"></div>
+                                        </div>
+                                        <input type="hidden" id="accentColor" value="primary">
+                                    </div>
+                                    
+                                    <h6 class="mb-3">Размер шрифта</h6>
+                                    
+                                    <div class="mb-4">
+                                        <select class="form-select" id="fontSize">
+                                            <option value="small">Мелкий</option>
+                                            <option value="normal" selected>Стандартный</option>
+                                            <option value="large">Крупный</option>
+                                            <option value="x-large">Очень крупный</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <h6 class="mb-3">Плотность интерфейса</h6>
+                                    
+                                    <div class="mb-4">
+                                        <select class="form-select" id="density">
+                                            <option value="compact">Компактный</option>
+                                            <option value="normal" selected>Стандартный</option>
+                                            <option value="comfortable">Просторный</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary">Применить</button>
+                                    <button type="button" class="btn btn-outline-secondary" onclick="resetAppearance()">Сбросить</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Настройки приватности -->
+                    <div class="tab-pane fade" id="privacy">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-eye me-2"></i>Приватность
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="privacyForm">
+                                    <h6 class="mb-3">Видимость профиля</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="visibility" id="visibilityPublic" value="public">
+                                            <label class="form-check-label" for="visibilityPublic">
+                                                Публичный (видят все сотрудники)
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="visibility" id="visibilityTeam" value="team" checked>
+                                            <label class="form-check-label" for="visibilityTeam">
+                                                Только мой отдел
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="visibility" id="visibilityPrivate" value="private">
+                                            <label class="form-check-label" for="visibilityPrivate">
+                                                Приватный (только я)
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3 mt-4">Кто может...</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="allowMessages" checked>
+                                            <label class="form-check-label" for="allowMessages">
+                                                Отправлять мне сообщения
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="allowTags" checked>
+                                            <label class="form-check-label" for="allowTags">
+                                                Отмечать меня в задачах
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="seeOnlineStatus" checked>
+                                            <label class="form-check-label" for="seeOnlineStatus">
+                                                Видеть мой онлайн-статус
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="seeLastSeen" checked>
+                                            <label class="form-check-label" for="seeLastSeen">
+                                                Видеть время последнего входа
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <h6 class="mb-3 mt-4">Данные активности</h6>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="activityLogging" checked>
+                                            <label class="form-check-label" for="activityLogging">
+                                                Сохранять историю активности
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="personalizedAds">
+                                            <label class="form-check-label" for="personalizedAds">
+                                                Персонализированные предложения
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="analytics" checked>
+                                            <label class="form-check-label" for="analytics">
+                                                Помогать улучшать сервис (анонимные данные)
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <button type="submit" class="btn btn-primary">Сохранить настройки</button>
+                                        <button type="button" class="btn btn-outline-danger" onclick="exportData()">
+                                            <i class="bi bi-download me-1"></i>Экспорт данных
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Settings JS -->
+    <script src="settings.js"></script>
+</body>
+</html>

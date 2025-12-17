@@ -1,0 +1,357 @@
+/* Стили специфичные для дашборда */
+
+/* Виджет календаря */
+.fc {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.fc .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 1em;
+}
+
+.fc .fc-button-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.fc .fc-button-primary:not(:disabled):hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.fc .fc-button-primary:not(:disabled):active,
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.fc .fc-daygrid-day.fc-day-today {
+    background-color: rgba(30, 60, 114, 0.1);
+}
+
+.fc .fc-daygrid-event {
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 0.85em;
+}
+
+.fc .fc-event-title {
+    font-weight: 500;
+}
+
+/* График рабочего времени */
+#timeChart {
+    max-height: 200px;
+}
+
+/* Стили для уведомлений в дропдауне */
+.dropdown-menu {
+    min-width: 320px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f8fafc;
+}
+
+.dropdown-header {
+    font-weight: 600;
+    color: var(--primary-color);
+    padding: 0.75rem 1rem;
+    background-color: #f8fafc;
+}
+
+/* Стили для карточек с задачами */
+.task-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+/* Стили для таблиц с выплатами */
+.table th {
+    font-weight: 600;
+    color: var(--primary-color);
+    border-bottom: 2px solid #eef2f7;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 1rem 0.75rem;
+}
+
+/* Статистические блоки */
+.stat-box {
+    text-align: center;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.stat-box h4 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-box small {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+/* Адаптивные стили для дашборда */
+@media (max-width: 1200px) {
+    .quick-actions {
+        flex-wrap: wrap;
+    }
+    
+    .quick-action-btn {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-section .row > div {
+        margin-bottom: 1rem;
+    }
+    
+    .task-card {
+        margin-bottom: 1rem;
+    }
+    
+    .table-responsive {
+        margin-bottom: 1rem;
+    }
+    
+    .stat-box {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .quick-action-btn {
+        flex: 1 1 100%;
+    }
+    
+    .welcome-card .row {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-avatar-large {
+        margin-top: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .quick-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+}
+
+/* Стили для состояний */
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-draft {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.status-pending {
+    background-color: #0dcaf0;
+    color: #212529;
+}
+
+.status-approved {
+    background-color: #198754;
+    color: white;
+}
+
+.status-rejected {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Иконки в навигации */
+.nav-link i {
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Ховер-эффекты для навигации */
+.nav-link {
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    margin: 0 2px;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Активная страница в навигации */
+.nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 500;
+}
+
+/* Анимация появления контента */
+#dynamic-content {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Стили для календаря событий в дашборде */
+#calendar .fc-event {
+    border: none;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 0.8em;
+}
+
+#calendar .fc-event-vacation {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+#calendar .fc-event-sick {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+#calendar .fc-event-business {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+
+#calendar .fc-event-training {
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+}
+
+/* Стили для быстрого доступа */
+.quick-access {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.quick-access-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+}
+
+.quick-access-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    color: var(--primary-color);
+}
+
+.quick-access-item i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.quick-access-item span {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Стили для статистики в реальном времени */
+.real-time-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-card-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.stat-card-content p {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/* Цвета для иконок статистики */
+.stat-icon-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.stat-icon-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.stat-icon-warning {
+    background: linear-gradient(135deg, #ffc107, #fd7e14);
+}
+
+.stat-icon-info {
+    background: linear-gradient(135deg, #17a2b8, #0dcaf0);
+}

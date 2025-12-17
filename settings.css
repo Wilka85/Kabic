@@ -1,0 +1,242 @@
+/* settings.css - Стили для страницы настроек */
+
+/* Основные стили */
+:root {
+    --primary-color: #1e3c72;
+    --secondary-color: #2a5298;
+    --border-color: #dee2e6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc;
+    color: #333;
+}
+
+/* Аватар */
+.avatar-lg {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Навигация в сайдбаре */
+.nav.flex-column .nav-link {
+    padding: 0.75rem 1rem;
+    color: #495057;
+    border-radius: 8px;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s;
+}
+
+.nav.flex-column .nav-link:hover {
+    background-color: #e9ecef;
+    color: var(--primary-color);
+}
+
+.nav.flex-column .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.nav.flex-column .nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Карточки */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Формы */
+.form-control, .form-select {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.625rem 0.75rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(30, 60, 114, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Карточки тем */
+.theme-card {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.theme-card:hover {
+    transform: translateY(-2px);
+}
+
+.theme-card .form-check-input {
+    margin-top: 0.5rem;
+}
+
+.theme-preview {
+    height: 120px;
+    overflow: hidden;
+}
+
+.theme-preview.bg-gradient {
+    background: linear-gradient(135deg, #f8f9fa 50%, #343a40 50%);
+}
+
+/* Выбор цвета */
+.color-picker {
+    padding: 0.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-option.active {
+    border-color: #333;
+    transform: scale(1.1);
+}
+
+/* Кнопки */
+.btn {
+    border-radius: 8px;
+    padding: 0.625rem 1.25rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-outline-secondary {
+    border: 2px solid #6c757d;
+    color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+/* Хлебные крошки */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.breadcrumb-item a {
+    text-decoration: none;
+    color: #6c757d;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--primary-color);
+}
+
+.breadcrumb-item.active {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* Заголовки */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primary-color);
+}
+
+/* Границы */
+.border-bottom {
+    border-bottom: 2px solid var(--border-color) !important;
+}
+
+/* Уведомления (для JS) */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-pane {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .col-lg-3, .col-lg-9 {
+        width: 100%;
+    }
+    
+    .theme-card {
+        margin-bottom: 1rem;
+    }
+    
+    .color-picker {
+        justify-content: center;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}

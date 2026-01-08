@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="theme-transition">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,68 +11,689 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="settings.css">
+    <!-- Animate.css for smooth animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        /* CSS Variables for theming */
+        :root {
+            /* Light theme (default) */
+            --primary-50: #e3f2fd;
+            --primary-100: #bbdefb;
+            --primary-200: #90caf9;
+            --primary-300: #64b5f6;
+            --primary-400: #42a5f5;
+            --primary-500: #2196f3;
+            --primary-600: #1e88e5;
+            --primary-700: #1976d2;
+            --primary-800: #1565c0;
+            --primary-900: #0d47a1;
+            
+            --surface-0: #ffffff;
+            --surface-50: #fafafa;
+            --surface-100: #f5f5f5;
+            --surface-200: #eeeeee;
+            --surface-300: #e0e0e0;
+            --surface-400: #bdbdbd;
+            --surface-500: #9e9e9e;
+            --surface-600: #757575;
+            --surface-700: #616161;
+            --surface-800: #424242;
+            --surface-900: #212121;
+            
+            --text-primary: #212121;
+            --text-secondary: #666666;
+            --text-disabled: #9e9e9e;
+            
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --info-color: #3b82f6;
+            
+            --border-radius: 12px;
+            --border-radius-sm: 8px;
+            --border-radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.2);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-700) 100%);
+            --gradient-surface: linear-gradient(135deg, var(--surface-0) 0%, var(--surface-50) 100%);
+            
+            /* Animation speeds */
+            --transition-fast: 150ms ease;
+            --transition-normal: 300ms ease;
+            --transition-slow: 500ms ease;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary-50: #e3eaf2;
+            --primary-100: #b9c9e2;
+            --primary-200: #8fa6d2;
+            --primary-300: #6483c1;
+            --primary-400: #4669b5;
+            --primary-500: #2850a9;
+            --primary-600: #2449a1;
+            --primary-700: #1e4097;
+            --primary-800: #18378d;
+            --primary-900: #0f277d;
+            
+            --surface-0: #121212;
+            --surface-50: #1e1e1e;
+            --surface-100: #2d2d2d;
+            --surface-200: #383838;
+            --surface-300: #454545;
+            --surface-400: #5a5a5a;
+            --surface-500: #707070;
+            --surface-600: #8a8a8a;
+            --surface-700: #a0a0a0;
+            --surface-800: #b8b8b8;
+            --surface-900: #d0d0d0;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-disabled: #707070;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-800) 100%);
+            --gradient-surface: linear-gradient(135deg, var(--surface-50) 0%, var(--surface-100) 100%);
+        }
+
+        /* Ocean Theme */
+        [data-theme="ocean"] {
+            --primary-50: #e0f7fa;
+            --primary-100: #b2ebf2;
+            --primary-200: #80deea;
+            --primary-300: #4dd0e1;
+            --primary-400: #26c6da;
+            --primary-500: #00bcd4;
+            --primary-600: #00acc1;
+            --primary-700: #0097a7;
+            --primary-800: #00838f;
+            --primary-900: #006064;
+            
+            --surface-0: #f8fdff;
+            --surface-50: #e6f7ff;
+            --surface-100: #d4f1ff;
+            --surface-200: #b3e5ff;
+            --surface-300: #91d9ff;
+            --surface-400: #70cdff;
+            --surface-500: #4ec1ff;
+            --surface-600: #2db5ff;
+            --surface-700: #0ba9ff;
+            --surface-800: #0099e6;
+            --surface-900: #0088cc;
+            
+            --text-primary: #006064;
+            --text-secondary: #00838f;
+            --text-disabled: #4db6ac;
+            
+            --gradient-primary: linear-gradient(135deg, #00bcd4 0%, #00838f 100%);
+            --gradient-surface: linear-gradient(135deg, #e6f7ff 0%, #b3e5ff 100%);
+        }
+
+        /* Forest Theme */
+        [data-theme="forest"] {
+            --primary-50: #e8f5e9;
+            --primary-100: #c8e6c9;
+            --primary-200: #a5d6a7;
+            --primary-300: #81c784;
+            --primary-400: #66bb6a;
+            --primary-500: #4caf50;
+            --primary-600: #43a047;
+            --primary-700: #388e3c;
+            --primary-800: #2e7d32;
+            --primary-900: #1b5e20;
+            
+            --surface-0: #f1f8e9;
+            --surface-50: #e8f5e9;
+            --surface-100: #c8e6c9;
+            --surface-200: #a5d6a7;
+            --surface-300: #81c784;
+            --surface-400: #66bb6a;
+            --surface-500: #4caf50;
+            --surface-600: #43a047;
+            --surface-700: #388e3c;
+            --surface-800: #2e7d32;
+            --surface-900: #1b5e20;
+            
+            --text-primary: #1b5e20;
+            --text-secondary: #388e3c;
+            --text-disabled: #81c784;
+            
+            --gradient-primary: linear-gradient(135deg, #4caf50 0%, #1b5e20 100%);
+            --gradient-surface: linear-gradient(135deg, #f1f8e9 0%, #c8e6c9 100%);
+        }
+
+        /* Sunset Theme */
+        [data-theme="sunset"] {
+            --primary-50: #fff3e0;
+            --primary-100: #ffe0b2;
+            --primary-200: #ffcc80;
+            --primary-300: #ffb74d;
+            --primary-400: #ffa726;
+            --primary-500: #ff9800;
+            --primary-600: #fb8c00;
+            --primary-700: #f57c00;
+            --primary-800: #ef6c00;
+            --primary-900: #e65100;
+            
+            --surface-0: #fff8e1;
+            --surface-50: #ffecb3;
+            --surface-100: #ffe082;
+            --surface-200: #ffd54f;
+            --surface-300: #ffca28;
+            --surface-400: #ffc107;
+            --surface-500: #ffb300;
+            --surface-600: #ffa000;
+            --surface-700: #ff8f00;
+            --surface-800: #ff6f00;
+            --surface-900: #ff5722;
+            
+            --text-primary: #e65100;
+            --text-secondary: #f57c00;
+            --text-disabled: #ffb74d;
+            
+            --gradient-primary: linear-gradient(135deg, #ff9800 0%, #e65100 100%);
+            --gradient-surface: linear-gradient(135deg, #fff8e1 0%, #ffe082 100%);
+        }
+
+        /* Royal Theme */
+        [data-theme="royal"] {
+            --primary-50: #f3e5f5;
+            --primary-100: #e1bee7;
+            --primary-200: #ce93d8;
+            --primary-300: #ba68c8;
+            --primary-400: #ab47bc;
+            --primary-500: #9c27b0;
+            --primary-600: #8e24aa;
+            --primary-700: #7b1fa2;
+            --primary-800: #6a1b9a;
+            --primary-900: #4a148c;
+            
+            --surface-0: #faf4ff;
+            --surface-50: #f3e5f5;
+            --surface-100: #e1bee7;
+            --surface-200: #ce93d8;
+            --surface-300: #ba68c8;
+            --surface-400: #ab47bc;
+            --surface-500: #9c27b0;
+            --surface-600: #8e24aa;
+            --surface-700: #7b1fa2;
+            --surface-800: #6a1b9a;
+            --surface-900: #4a148c;
+            
+            --text-primary: #4a148c;
+            --text-secondary: #7b1fa2;
+            --text-disabled: #ba68c8;
+            
+            --gradient-primary: linear-gradient(135deg, #9c27b0 0%, #4a148c 100%);
+            --gradient-surface: linear-gradient(135deg, #faf4ff 0%, #e1bee7 100%);
+        }
+
+        /* Minimal Theme */
+        [data-theme="minimal"] {
+            --primary-50: #f5f5f5;
+            --primary-100: #e0e0e0;
+            --primary-200: #cccccc;
+            --primary-300: #b8b8b8;
+            --primary-400: #a3a3a3;
+            --primary-500: #8f8f8f;
+            --primary-600: #7a7a7a;
+            --primary-700: #666666;
+            --primary-800: #525252;
+            --primary-900: #3d3d3d;
+            
+            --surface-0: #ffffff;
+            --surface-50: #fafafa;
+            --surface-100: #f5f5f5;
+            --surface-200: #eeeeee;
+            --surface-300: #e0e0e0;
+            --surface-400: #bdbdbd;
+            --surface-500: #9e9e9e;
+            --surface-600: #757575;
+            --surface-700: #616161;
+            --surface-800: #424242;
+            --surface-900: #212121;
+            
+            --text-primary: #212121;
+            --text-secondary: #666666;
+            --text-disabled: #9e9e9e;
+            
+            --border-radius: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-lg: 0 4px 8px rgba(0,0,0,0.05);
+            
+            --gradient-primary: linear-gradient(135deg, #8f8f8f 0%, #525252 100%);
+            --gradient-surface: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        }
+
+        /* Apply CSS Variables */
+        body {
+            background: var(--surface-0);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+            min-height: 100vh;
+        }
+
+        .theme-transition * {
+            transition: background-color var(--transition-normal), 
+                       border-color var(--transition-normal), 
+                       color var(--transition-normal),
+                       transform var(--transition-fast),
+                       box-shadow var(--transition-normal);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface-50);
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+            padding: 1.5rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+
+        /* Buttons */
+        .btn {
+            border-radius: var(--border-radius-sm);
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            border: none;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--primary-500-rgb), 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(var(--primary-500-rgb), 0.4);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-500);
+            color: var(--primary-500);
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            background: var(--surface-0);
+            border: 2px solid var(--surface-300);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(var(--primary-500-rgb), 0.1);
+            background: var(--surface-0);
+            color: var(--text-primary);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-500);
+            border-color: var(--primary-500);
+        }
+
+        /* Navigation */
+        .nav-link {
+            color: var(--text-secondary);
+            border-radius: var(--border-radius-sm);
+            padding: 0.75rem 1rem;
+            margin: 0.25rem 0;
+            transition: all var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            background: rgba(var(--primary-500-rgb), 0.1);
+            color: var(--primary-500);
+        }
+
+        .nav-link.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Theme Cards */
+        .theme-card {
+            position: relative;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            border: 3px solid transparent;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .theme-card.active {
+            border-color: var(--primary-500);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .theme-preview {
+            height: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .preview-content {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .preview-content::before {
+            content: 'Аа';
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .theme-info {
+            padding: 1.25rem;
+            background: var(--surface-0);
+        }
+
+        /* Color Picker */
+        .color-picker {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .color-option.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 3px var(--surface-0), 0 0 0 6px var(--primary-500);
+        }
+
+        .color-option::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .color-option.active::after {
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--surface-100);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--surface-300);
+            border-radius: 5px;
+            transition: background var(--transition-fast);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-500);
+        }
+
+        /* Avatar */
+        .avatar-lg {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.25rem;
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Badges */
+        .badge {
+            padding: 0.5em 1em;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Theme Details Panel */
+        .theme-details {
+            background: var(--gradient-surface);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(var(--primary-500-rgb), 0.1);
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .color-swatch {
+            flex: 1;
+            height: 40px;
+            border-radius: 8px;
+            transition: transform var(--transition-fast);
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.05);
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Premium Badge */
+        .premium-badge {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #7d6608;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(var(--surface-0-rgb), 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Grid Layout */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .theme-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-picker {
+                justify-content: center;
+            }
+            
+            .card-body {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Focus States */
+        *:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(var(--primary-500-rgb), 0.3);
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: rgba(var(--primary-500-rgb), 0.3);
+            color: var(--text-primary);
+        }
+    </style>
 </head>
 <body>
-    <div class="container-fluid">
+    <div class="container-fluid py-4">
         <!-- Header -->
-        <div class="d-flex justify-content-between align-items-center py-3 mb-4 border-bottom">
+        <div class="d-flex justify-content-between align-items-center mb-5">
             <div>
-                <h1 class="h3 mb-0">
-                    <i class="bi bi-gear text-primary me-2"></i>Настройки
+                <h1 class="display-6 fw-bold mb-2">
+                    <i class="bi bi-palette-fill me-3" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                    Настройки оформления
                 </h1>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0">
-                        <li class="breadcrumb-item"><a href="dashboard.html">Главная</a></li>
-                        <li class="breadcrumb-item active">Настройки</li>
-                    </ol>
-                </nav>
+                <p class="text-muted mb-0">Настройте внешний вид портала по вашему вкусу</p>
             </div>
-            <button class="btn btn-outline-secondary" onclick="window.history.back()">
-                <i class="bi bi-arrow-left me-1"></i>Назад
-            </button>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary" onclick="window.history.back()">
+                    <i class="bi bi-arrow-left me-2"></i>Назад
+                </button>
+                <button class="btn btn-primary" onclick="saveAndExit()">
+                    <i class="bi bi-check-circle me-2"></i>Сохранить и выйти
+                </button>
+            </div>
         </div>
 
-        <div class="row">
+        <div class="row g-4">
             <!-- Sidebar -->
             <div class="col-lg-3">
-                <div class="card">
+                <div class="card sticky-top" style="top: 20px;">
                     <div class="card-body">
-                        <div class="d-flex align-items-center mb-4">
-                            <div class="avatar-lg bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                        <!-- User Profile -->
+                        <div class="text-center mb-4">
+                            <div class="avatar-lg mx-auto mb-3">
                                 ИП
                             </div>
-                            <div>
-                                <h6 class="mb-0" id="userName">Иван Петров</h6>
-                                <small class="text-muted" id="userPosition">Разработчик</small>
+                            <h5 class="mb-1" id="userName">Иван Петров</h5>
+                            <p class="text-muted small mb-3">Старший разработчик</p>
+                            <div class="premium-badge">
+                                <i class="bi bi-star-fill"></i>
+                                ПРЕМИУМ
                             </div>
                         </div>
-                        
-                        <nav class="nav flex-column">
-                            <a class="nav-link active" href="#general" data-bs-toggle="tab">
-                                <i class="bi bi-sliders me-2"></i>Основные
+
+                        <!-- Navigation -->
+                        <nav class="nav flex-column mb-4">
+                            <a class="nav-link active" href="#themes" data-bs-toggle="tab">
+                                <i class="bi bi-palette me-2"></i>Темы
                             </a>
-                            <a class="nav-link" href="#profile" data-bs-toggle="tab">
-                                <i class="bi bi-person me-2"></i>Профиль
+                            <a class="nav-link" href="#colors" data-bs-toggle="tab">
+                                <i class="bi bi-droplet me-2"></i>Цвета
                             </a>
-                            <a class="nav-link" href="#notifications" data-bs-toggle="tab">
-                                <i class="bi bi-bell me-2"></i>Уведомления
+                            <a class="nav-link" href="#advanced" data-bs-toggle="tab">
+                                <i class="bi bi-sliders me-2"></i>Дополнительно
                             </a>
-                            <a class="nav-link" href="#security" data-bs-toggle="tab">
-                                <i class="bi bi-shield-lock me-2"></i>Безопасность
-                            </a>
-                            <a class="nav-link" href="#appearance" data-bs-toggle="tab">
-                                <i class="bi bi-palette me-2"></i>Внешний вид
-                            </a>
-                            <a class="nav-link" href="#privacy" data-bs-toggle="tab">
-                                <i class="bi bi-eye me-2"></i>Приватность
-                            </a>
-                            <hr class="my-2">
-                            <a class="nav-link text-danger" href="#" onclick="logout()">
-                                <i class="bi bi-box-arrow-right me-2"></i>Выйти
+                            <a class="nav-link" href="#effects" data-bs-toggle="tab">
+                                <i class="bi bi-magic me-2"></i>Эффекты
                             </a>
                         </nav>
+
+                        <!-- Current Theme Preview -->
+                        <div class="border-top pt-3">
+                            <small class="text-muted d-block mb-2">Текущая тема</small>
+                            <div id="currentThemePreview" class="theme-preview rounded" style="background: var(--gradient-surface);"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -80,523 +701,402 @@
             <!-- Main Content -->
             <div class="col-lg-9">
                 <div class="tab-content">
-                    <!-- Основные настройки -->
-                    <div class="tab-pane fade show active" id="general">
+                    <!-- Themes Tab -->
+                    <div class="tab-pane fade show active" id="themes">
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="mb-0">
-                                    <i class="bi bi-sliders me-2"></i>Основные настройки
-                                </h5>
+                                <h3 class="mb-0"><i class="bi bi-palette me-2"></i>Выбор темы</h3>
+                                <p class="text-light mb-0 opacity-75">Выберите стиль оформления для всего портала</p>
                             </div>
                             <div class="card-body">
-                                <form id="generalForm">
-                                    <div class="mb-3">
-                                        <label for="language" class="form-label">Язык интерфейса</label>
-                                        <select class="form-select" id="language">
-                                            <option value="ru" selected>Русский</option>
-                                            <option value="be">Беларуский</option>
-                                            <option value="en">English</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="timezone" class="form-label">Часовой пояс</label>
-                                        <select class="form-select" id="timezone">
-                                            <option value="+3" selected>Минск (UTC+3)</option>
-                                            <option value="+2">Гродно (UTC+2)</option>
-                                            <option value="+3">Брест (UTC+3)</option>
-                                            <option value="+3">Гомель (UTC+3)</option>
-                                            <option value="+3">Могилев (UTC+3)</option>
-                                            <option value="+3">Витебск (UTC+3)</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="dateFormat" class="form-label">Формат даты</label>
-                                        <select class="form-select" id="dateFormat">
-                                            <option value="dd.mm.yyyy" selected>ДД.ММ.ГГГГ</option>
-                                            <option value="yyyy-mm-dd">ГГГГ-ММ-ДД</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="currency" class="form-label">Валюта</label>
-                                        <select class="form-select" id="currency">
-                                            <option value="BYN" selected>Белорусский рубль (BYN)</option>
-                                            <option value="USD">Доллар США (USD)</option>
-                                            <option value="EUR">Евро (EUR)</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="autoSave" checked>
-                                            <label class="form-check-label" for="autoSave">
-                                                Автосохранение форм
-                                            </label>
+                                <div class="theme-grid">
+                                    <!-- Light Theme -->
+                                    <div class="theme-card active" data-theme="light" onclick="selectTheme('light')">
+                                        <div class="theme-preview" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                                            <div class="preview-content"></div>
                                         </div>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="animations" checked>
-                                            <label class="form-check-label" for="animations">
-                                                Включить анимации
-                                            </label>
-                                        </div>
-                                    </div>
-                                    
-                                    <button type="submit" class="btn btn-primary">Сохранить</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Настройки профиля -->
-                    <div class="tab-pane fade" id="profile">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">
-                                    <i class="bi bi-person me-2"></i>Настройки профиля
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <form id="profileForm">
-                                    <div class="mb-3">
-                                        <label for="displayName" class="form-label">Имя и фамилия</label>
-                                        <input type="text" class="form-control" id="displayName" value="Иван Петров">
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="jobTitle" class="form-label">Должность</label>
-                                        <input type="text" class="form-control" id="jobTitle" value="Разработчик">
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="department" class="form-label">Отдел</label>
-                                        <select class="form-select" id="department">
-                                            <option value="it" selected>IT отдел</option>
-                                            <option value="hr">HR отдел</option>
-                                            <option value="sales">Отдел продаж</option>
-                                            <option value="marketing">Маркетинг</option>
-                                            <option value="finance">Финансы</option>
-                                            <option value="production">Производство</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="phone" class="form-label">Телефон</label>
-                                        <input type="tel" class="form-control" id="phone" value="+375 (29) 123-45-67">
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="email" class="form-label">Email</label>
-                                        <input type="email" class="form-control" id="email" value="ivan.petrov@company.by">
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="city" class="form-label">Город</label>
-                                        <select class="form-select" id="city">
-                                            <option value="minsk" selected>Минск</option>
-                                            <option value="grodno">Гродно</option>
-                                            <option value="brest">Брест</option>
-                                            <option value="gomel">Гомель</option>
-                                            <option value="mogilev">Могилев</option>
-                                            <option value="vitebsk">Витебск</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <button type="submit" class="btn btn-primary">Сохранить профиль</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Настройки уведомлений -->
-                    <div class="tab-pane fade" id="notifications">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">
-                                    <i class="bi bi-bell me-2"></i>Настройки уведомлений
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <form id="notificationsForm">
-                                    <h6 class="mb-3">Email уведомления</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="emailTasks" checked>
-                                            <label class="form-check-label" for="emailTasks">
-                                                Новые задачи
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="emailRequests" checked>
-                                            <label class="form-check-label" for="emailRequests">
-                                                Обновления по заявкам
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="emailNews">
-                                            <label class="form-check-label" for="emailNews">
-                                                Новости компании
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="emailEvents">
-                                            <label class="form-check-label" for="emailEvents">
-                                                Корпоративные мероприятия
-                                            </label>
-                                        </div>
-                                    </div>
-                                    
-                                    <h6 class="mb-3 mt-4">Push уведомления</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="pushMessages" checked>
-                                            <label class="form-check-label" for="pushMessages">
-                                                Личные сообщения
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="pushComments" checked>
-                                            <label class="form-check-label" for="pushComments">
-                                                Комментарии
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="pushMentions" checked>
-                                            <label class="form-check-label" for="pushMentions">
-                                                Упоминания
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="pushDeadlines" checked>
-                                            <label class="form-check-label" for="pushDeadlines">
-                                                Дедлайны задач
-                                            </label>
-                                        </div>
-                                    </div>
-                                    
-                                    <h6 class="mb-3 mt-4">Частота уведомлений</h6>
-                                    
-                                    <div class="mb-3">
-                                        <select class="form-select" id="notificationFrequency">
-                                            <option value="immediate" selected>Немедленно</option>
-                                            <option value="hourly">Каждый час</option>
-                                            <option value="daily">Ежедневно</option>
-                                            <option value="weekly">Еженедельно</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <h6 class="mb-3 mt-4">Время уведомлений</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="row g-2">
-                                            <div class="col-6">
-                                                <label class="form-label">С</label>
-                                                <input type="time" class="form-control" id="notifyFrom" value="09:00">
-                                            </div>
-                                            <div class="col-6">
-                                                <label class="form-label">До</label>
-                                                <input type="time" class="form-control" id="notifyTo" value="18:00">
+                                        <div class="theme-info">
+                                            <h6 class="mb-1">Светлая</h6>
+                                            <p class="text-muted small mb-2">Классический светлый интерфейс</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="badge bg-light text-dark">БЕСПЛАТНО</span>
+                                                <i class="bi bi-check-circle-fill text-primary"></i>
                                             </div>
                                         </div>
-                                        <div class="form-text">Получать уведомления только в рабочее время</div>
                                     </div>
-                                    
-                                    <button type="submit" class="btn btn-primary mt-3">Сохранить настройки</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
 
-                    <!-- Настройки безопасности -->
-                    <div class="tab-pane fade" id="security">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">
-                                    <i class="bi bi-shield-lock me-2"></i>Безопасность
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <form id="securityForm">
-                                    <h6 class="mb-3">Смена пароля</h6>
-                                    
-                                    <div class="mb-3">
-                                        <label for="currentPassword" class="form-label">Текущий пароль</label>
-                                        <input type="password" class="form-control" id="currentPassword">
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="newPassword" class="form-label">Новый пароль</label>
-                                        <input type="password" class="form-control" id="newPassword">
-                                        <div class="form-text">Минимум 8 символов, включая цифры и буквы</div>
-                                    </div>
-                                    
-                                    <div class="mb-3">
-                                        <label for="confirmPassword" class="form-label">Подтвердите пароль</label>
-                                        <input type="password" class="form-control" id="confirmPassword">
-                                    </div>
-                                    
-                                    <h6 class="mb-3 mt-4">Двухфакторная аутентификация</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="twoFactorAuth">
-                                            <label class="form-check-label" for="twoFactorAuth">
-                                                Включить 2FA
-                                            </label>
+                                    <!-- Dark Theme -->
+                                    <div class="theme-card" data-theme="dark" onclick="selectTheme('dark')">
+                                        <div class="theme-preview" style="background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 100%);">
+                                            <div class="preview-content" style="background: rgba(45, 45, 45, 0.9);"></div>
                                         </div>
-                                        <div class="form-text">
-                                            Добавьте дополнительный уровень безопасности к вашему аккаунту
+                                        <div class="theme-info">
+                                            <h6 class="mb-1">Темная</h6>
+                                            <p class="text-muted small mb-2">Элегантная темная тема</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="premium-badge">ПРЕМИУМ</span>
+                                                <i class="bi bi-star-fill text-warning"></i>
+                                            </div>
                                         </div>
                                     </div>
-                                    
-                                    <h6 class="mb-3 mt-4">Активные сессии</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="session-list">
-                                            <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded">
-                                                <div>
-                                                    <small class="d-block fw-medium">Chrome • Windows</small>
-                                                    <small class="text-muted">Минск, BY • Сейчас</small>
+
+                                    <!-- Ocean Theme -->
+                                    <div class="theme-card" data-theme="ocean" onclick="selectTheme('ocean')">
+                                        <div class="theme-preview" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);">
+                                            <div class="preview-content"></div>
+                                        </div>
+                                        <div class="theme-info">
+                                            <h6 class="mb-1">Океан</h6>
+                                            <p class="text-muted small mb-2">Свежая морская тема</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="badge bg-light text-dark">БЕСПЛАТНО</span>
+                                                <i class="bi bi-droplet-fill text-info"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Forest Theme -->
+                                    <div class="theme-card" data-theme="forest" onclick="selectTheme('forest')">
+                                        <div class="theme-preview" style="background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);">
+                                            <div class="preview-content"></div>
+                                        </div>
+                                        <div class="theme-info">
+                                            <h6 class="mb-1">Лес</h6>
+                                            <p class="text-muted small mb-2">Природная зеленая тема</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="premium-badge">ПРЕМИУМ</span>
+                                                <i class="bi bi-tree-fill text-success"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Sunset Theme -->
+                                    <div class="theme-card" data-theme="sunset" onclick="selectTheme('sunset')">
+                                        <div class="theme-preview" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);">
+                                            <div class="preview-content"></div>
+                                        </div>
+                                        <div class="theme-info">
+                                            <h6 class="mb-1">Закат</h6>
+                                            <p class="text-muted small mb-2">Теплые оранжевые тона</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="badge bg-light text-dark">БЕСПЛАТНО</span>
+                                                <i class="bi bi-sun-fill text-warning"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Royal Theme -->
+                                    <div class="theme-card" data-theme="royal" onclick="selectTheme('royal')">
+                                        <div class="theme-preview" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                                            <div class="preview-content"></div>
+                                        </div>
+                                        <div class="theme-info">
+                                            <h6 class="mb-1">Королевская</h6>
+                                            <p class="text-muted small mb-2">Роскошная фиолетовая тема</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="premium-badge">ПРЕМИУМ</span>
+                                                <i class="bi bi-gem text-purple"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Minimal Theme -->
+                                    <div class="theme-card" data-theme="minimal" onclick="selectTheme('minimal')">
+                                        <div class="theme-preview" style="background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);">
+                                            <div class="preview-content"></div>
+                                        </div>
+                                        <div class="theme-info">
+                                            <h6 class="mb-1">Минимализм</h6>
+                                            <p class="text-muted small mb-2">Чистый и простой дизайн</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="badge bg-light text-dark">БЕСПЛАТНО</span>
+                                                <i class="bi bi-layout-text-sidebar text-secondary"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Theme Details -->
+                                <div class="theme-details mt-4">
+                                    <h5 class="mb-3">Детали темы</h5>
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <h6 class="mb-2">Цветовая палитра</h6>
+                                            <div class="color-palette">
+                                                <div class="color-swatch" style="background: var(--primary-500)"></div>
+                                                <div class="color-swatch" style="background: var(--primary-700)"></div>
+                                                <div class="color-swatch" style="background: var(--surface-200)"></div>
+                                                <div class="color-swatch" style="background: var(--surface-400)"></div>
+                                                <div class="color-swatch" style="background: var(--success-color)"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6 class="mb-2">Характеристики</h6>
+                                            <div class="d-flex flex-column gap-2">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Контрастность:</span>
+                                                    <span class="fw-medium">Высокая</span>
                                                 </div>
-                                                <button class="btn btn-sm btn-outline-danger" type="button" onclick="endSession(this)">Завершить</button>
-                                            </div>
-                                            <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
-                                                <div>
-                                                    <small class="d-block fw-medium">Safari • iOS</small>
-                                                    <small class="text-muted">Гродно, BY • 2 часа назад</small>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Энергопотребление:</span>
+                                                    <span class="fw-medium">Оптимальное</span>
                                                 </div>
-                                                <button class="btn btn-sm btn-outline-danger" type="button" onclick="endSession(this)">Завершить</button>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Поддержка:</span>
+                                                    <span class="fw-medium">Все браузеры</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    
-                                    <div class="mt-4">
-                                        <button type="submit" class="btn btn-primary">Обновить пароль</button>
-                                        <button type="button" class="btn btn-outline-danger" onclick="logoutAllSessions()">
-                                            Выйти со всех устройств
-                                        </button>
-                                    </div>
-                                </form>
+                                </div>
+
+                                <!-- Apply Button -->
+                                <div class="text-center mt-5">
+                                    <button class="btn btn-primary btn-lg px-5 py-3" onclick="applyTheme()">
+                                        <i class="bi bi-check-circle me-2"></i>
+                                        Применить тему ко всему порталу
+                                        <small class="d-block mt-1 opacity-75">Изменения коснутся всех страниц</small>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Настройки внешнего вида -->
-                    <div class="tab-pane fade" id="appearance">
+                    <!-- Colors Tab -->
+                    <div class="tab-pane fade" id="colors">
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="mb-0">
-                                    <i class="bi bi-palette me-2"></i>Внешний вид
-                                </h5>
+                                <h3 class="mb-0"><i class="bi bi-droplet me-2"></i>Настройка цветов</h3>
+                                <p class="text-light mb-0 opacity-75">Настройте цветовую схему выбранной темы</p>
                             </div>
                             <div class="card-body">
-                                <form id="appearanceForm">
-                                    <h6 class="mb-3">Тема оформления</h6>
-                                    
-                                    <div class="row g-3 mb-4">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h5 class="mb-4">Акцентные цвета</h5>
+                                        <div class="color-picker mb-5">
+                                            <div class="color-option active" style="background: #2196f3" data-color="#2196f3" onclick="selectAccentColor('#2196f3')"></div>
+                                            <div class="color-option" style="background: #10b981" data-color="#10b981" onclick="selectAccentColor('#10b981')"></div>
+                                            <div class="color-option" style="background: #f59e0b" data-color="#f59e0b" onclick="selectAccentColor('#f59e0b')"></div>
+                                            <div class="color-option" style="background: #ef4444" data-color="#ef4444" onclick="selectAccentColor('#ef4444')"></div>
+                                            <div class="color-option" style="background: #8b5cf6" data-color="#8b5cf6" onclick="selectAccentColor('#8b5cf6')"></div>
+                                            <div class="color-option" style="background: #ec4899" data-color="#ec4899" onclick="selectAccentColor('#ec4899')"></div>
+                                            <div class="color-option" style="background: #06b6d4" data-color="#06b6d4" onclick="selectAccentColor('#06b6d4')"></div>
+                                            <div class="color-option" style="background: #14b8a6" data-color="#14b8a6" onclick="selectAccentColor('#14b8a6')"></div>
+                                        </div>
+
+                                        <h5 class="mb-4">Пользовательский цвет</h5>
+                                        <div class="row g-3 mb-5">
+                                            <div class="col-md-6">
+                                                <input type="color" class="form-control form-control-color" id="customColor" value="#2196f3" 
+                                                       title="Выберите свой цвет" onchange="selectCustomColor(this.value)">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input type="text" class="form-control" id="colorHex" value="#2196f3" 
+                                                       placeholder="#HEX код" onchange="selectCustomColor(this.value)">
+                                            </div>
+                                        </div>
+
+                                        <div class="theme-details">
+                                            <h6 class="mb-3">Предпросмотр цвета</h6>
+                                            <div class="d-flex gap-3">
+                                                <button class="btn btn-primary flex-fill">Основная кнопка</button>
+                                                <button class="btn btn-outline-primary flex-fill">Контурная кнопка</button>
+                                            </div>
+                                            <div class="mt-3 p-3 rounded" style="background: rgba(var(--primary-500-rgb), 0.1);">
+                                                <small class="text-muted">Это пример применения выбранного цвета в интерфейсе</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card bg-light border-0">
+                                            <div class="card-body">
+                                                <h6 class="mb-3"><i class="bi bi-lightbulb me-2"></i>Советы по выбору цвета</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li class="mb-2">• Выберите цвет, который хорошо сочетается с темой</li>
+                                                    <li class="mb-2">• Учитывайте доступность для пользователей</li>
+                                                    <li class="mb-2">• Избегайте слишком ярких цветов</li>
+                                                    <li class="mb-2">• Проверьте контрастность текста</li>
+                                                    <li>• Цвет будет применен ко всем элементам интерфейса</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Tab -->
+                    <div class="tab-pane fade" id="advanced">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="mb-0"><i class="bi bi-sliders me-2"></i>Дополнительные настройки</h3>
+                                <p class="text-light mb-0 opacity-75">Расширенные параметры оформления</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="mb-4">
+                                            <label class="form-label">Размер шрифта</label>
+                                            <select class="form-select" id="fontSize">
+                                                <option value="small">Мелкий</option>
+                                                <option value="normal" selected>Стандартный</option>
+                                                <option value="large">Крупный</option>
+                                                <option value="xlarge">Очень крупный</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Плотность интерфейса</label>
+                                            <select class="form-select" id="density">
+                                                <option value="compact">Компактная</option>
+                                                <option value="normal" selected>Стандартная</option>
+                                                <option value="comfortable">Просторная</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Скругление углов</label>
+                                            <select class="form-select" id="borderRadius">
+                                                <option value="sharp">Прямые углы</option>
+                                                <option value="normal" selected>Стандартное</option>
+                                                <option value="rounded">Сильное</option>
+                                                <option value="pill">Скругленные</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-4">
+                                            <label class="form-label">Тени элементов</label>
+                                            <select class="form-select" id="shadows">
+                                                <option value="none">Без теней</option>
+                                                <option value="subtle" selected>Легкие</option>
+                                                <option value="normal">Стандартные</option>
+                                                <option value="heavy">Глубокие</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Анимации</label>
+                                            <select class="form-select" id="animations">
+                                                <option value="none">Без анимаций</option>
+                                                <option value="subtle" selected>Легкие</option>
+                                                <option value="normal">Стандартные</option>
+                                                <option value="smooth">Плавные</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Прозрачность</label>
+                                            <select class="form-select" id="transparency">
+                                                <option value="none">Без прозрачности</option>
+                                                <option value="light" selected>Легкая</option>
+                                                <option value="medium">Средняя</option>
+                                                <option value="heavy">Сильная</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="theme-details mt-4">
+                                    <h6 class="mb-3">Предпросмотр настроек</h6>
+                                    <div class="row g-3">
                                         <div class="col-md-4">
-                                            <div class="theme-card" data-theme="light">
-                                                <div class="theme-preview bg-light border rounded p-4">
-                                                    <div class="mb-2">
-                                                        <div class="bg-primary text-white rounded p-2 mb-1"></div>
-                                                        <div class="bg-white border rounded p-2"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="form-check mt-2">
-                                                    <input class="form-check-input" type="radio" name="theme" id="themeLight" value="light" checked>
-                                                    <label class="form-check-label" for="themeLight">
-                                                        Светлая
-                                                    </label>
-                                                </div>
+                                            <div class="p-3 rounded text-center" style="background: var(--surface-100);">
+                                                <i class="bi bi-card-heading display-6 mb-2"></i>
+                                                <p class="small mb-0">Карточка</p>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
-                                            <div class="theme-card" data-theme="dark">
-                                                <div class="theme-preview bg-dark border rounded p-4">
-                                                    <div class="mb-2">
-                                                        <div class="bg-primary text-white rounded p-2 mb-1"></div>
-                                                        <div class="bg-secondary rounded p-2"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="form-check mt-2">
-                                                    <input class="form-check-input" type="radio" name="theme" id="themeDark" value="dark">
-                                                    <label class="form-check-label" for="themeDark">
-                                                        Темная
-                                                    </label>
-                                                </div>
-                                            </div>
+                                            <button class="btn btn-primary w-100 py-3">Кнопка</button>
                                         </div>
                                         <div class="col-md-4">
-                                            <div class="theme-card" data-theme="auto">
-                                                <div class="theme-preview bg-gradient border rounded p-4">
-                                                    <div class="mb-2">
-                                                        <div class="bg-primary text-white rounded p-2 mb-1"></div>
-                                                        <div class="bg-white border rounded p-2"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="form-check mt-2">
-                                                    <input class="form-check-input" type="radio" name="theme" id="themeAuto" value="auto">
-                                                    <label class="form-check-label" for="themeAuto">
-                                                        Авто
-                                                    </label>
-                                                </div>
-                                            </div>
+                                            <input type="text" class="form-control" placeholder="Поле ввода" value="Пример текста">
                                         </div>
                                     </div>
-                                    
-                                    <h6 class="mb-3">Акцентный цвет</h6>
-                                    
-                                    <div class="mb-4">
-                                        <div class="color-picker d-flex gap-2">
-                                            <div class="color-option bg-primary active" data-color="primary"></div>
-                                            <div class="color-option bg-success" data-color="success"></div>
-                                            <div class="color-option bg-info" data-color="info"></div>
-                                            <div class="color-option bg-warning" data-color="warning"></div>
-                                            <div class="color-option bg-danger" data-color="danger"></div>
-                                            <div class="color-option bg-purple" data-color="purple"></div>
-                                        </div>
-                                        <input type="hidden" id="accentColor" value="primary">
-                                    </div>
-                                    
-                                    <h6 class="mb-3">Размер шрифта</h6>
-                                    
-                                    <div class="mb-4">
-                                        <select class="form-select" id="fontSize">
-                                            <option value="small">Мелкий</option>
-                                            <option value="normal" selected>Стандартный</option>
-                                            <option value="large">Крупный</option>
-                                            <option value="x-large">Очень крупный</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <h6 class="mb-3">Плотность интерфейса</h6>
-                                    
-                                    <div class="mb-4">
-                                        <select class="form-select" id="density">
-                                            <option value="compact">Компактный</option>
-                                            <option value="normal" selected>Стандартный</option>
-                                            <option value="comfortable">Просторный</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <button type="submit" class="btn btn-primary">Применить</button>
-                                    <button type="button" class="btn btn-outline-secondary" onclick="resetAppearance()">Сбросить</button>
-                                </form>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Настройки приватности -->
-                    <div class="tab-pane fade" id="privacy">
+                    <!-- Effects Tab -->
+                    <div class="tab-pane fade" id="effects">
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="mb-0">
-                                    <i class="bi bi-eye me-2"></i>Приватность
-                                </h5>
+                                <h3 class="mb-0"><i class="bi bi-magic me-2"></i>Специальные эффекты</h3>
+                                <p class="text-light mb-0 opacity-75">Добавьте уникальности вашему интерфейсу</p>
                             </div>
                             <div class="card-body">
-                                <form id="privacyForm">
-                                    <h6 class="mb-3">Видимость профиля</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check mb-2">
-                                            <input class="form-check-input" type="radio" name="visibility" id="visibilityPublic" value="public">
-                                            <label class="form-check-label" for="visibilityPublic">
-                                                Публичный (видят все сотрудники)
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="glassEffect" checked>
+                                            <label class="form-check-label" for="glassEffect">
+                                                <i class="bi bi-border-outer me-2"></i>Стеклянный эффект
+                                                <small class="d-block text-muted">Полупрозрачные элементы с размытием</small>
                                             </label>
                                         </div>
-                                        
-                                        <div class="form-check mb-2">
-                                            <input class="form-check-input" type="radio" name="visibility" id="visibilityTeam" value="team" checked>
-                                            <label class="form-check-label" for="visibilityTeam">
-                                                Только мой отдел
+
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="gradientBg" checked>
+                                            <label class="form-check-label" for="gradientBg">
+                                                <i class="bi bi-gradient me-2"></i>Градиентный фон
+                                                <small class="d-block text-muted">Плавные цветовые переходы</small>
                                             </label>
                                         </div>
-                                        
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="visibility" id="visibilityPrivate" value="private">
-                                            <label class="form-check-label" for="visibilityPrivate">
-                                                Приватный (только я)
-                                            </label>
-                                        </div>
-                                    </div>
-                                    
-                                    <h6 class="mb-3 mt-4">Кто может...</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch mb-2">
-                                            <input class="form-check-input" type="checkbox" id="allowMessages" checked>
-                                            <label class="form-check-label" for="allowMessages">
-                                                Отправлять мне сообщения
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch mb-2">
-                                            <input class="form-check-input" type="checkbox" id="allowTags" checked>
-                                            <label class="form-check-label" for="allowTags">
-                                                Отмечать меня в задачах
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch mb-2">
-                                            <input class="form-check-input" type="checkbox" id="seeOnlineStatus" checked>
-                                            <label class="form-check-label" for="seeOnlineStatus">
-                                                Видеть мой онлайн-статус
-                                            </label>
-                                        </div>
-                                        
-                                        <div class="form-check form-switch mb-2">
-                                            <input class="form-check-input" type="checkbox" id="seeLastSeen" checked>
-                                            <label class="form-check-label" for="seeLastSeen">
-                                                Видеть время последнего входа
+
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="particles" checked>
+                                            <label class="form-check-label" for="particles">
+                                                <i class="bi bi-stars me-2"></i>Частицы на фоне
+                                                <small class="d-block text-muted">Анимированные точки на заднем плане</small>
                                             </label>
                                         </div>
                                     </div>
-                                    
-                                    <h6 class="mb-3 mt-4">Данные активности</h6>
-                                    
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch mb-2">
-                                            <input class="form-check-input" type="checkbox" id="activityLogging" checked>
-                                            <label class="form-check-label" for="activityLogging">
-                                                Сохранять историю активности
+
+                                    <div class="col-md-6">
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="smoothScroll" checked>
+                                            <label class="form-check-label" for="smoothScroll">
+                                                <i class="bi bi-arrow-down-up me-2"></i>Плавная прокрутка
+                                                <small class="d-block text-muted">Элегантная анимация скролла</small>
                                             </label>
                                         </div>
-                                        
-                                        <div class="form-check form-switch mb-2">
-                                            <input class="form-check-input" type="checkbox" id="personalizedAds">
-                                            <label class="form-check-label" for="personalizedAds">
-                                                Персонализированные предложения
+
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="hoverEffects" checked>
+                                            <label class="form-check-label" for="hoverEffects">
+                                                <i class="bi bi-mouse me-2"></i>Эффекты при наведении
+                                                <small class="d-block text-muted">Анимации при взаимодействии</small>
                                             </label>
                                         </div>
-                                        
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="analytics" checked>
-                                            <label class="form-check-label" for="analytics">
-                                                Помогать улучшать сервис (анонимные данные)
+
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="parallax">
+                                            <label class="form-check-label" for="parallax">
+                                                <i class="bi bi-layers me-2"></i>Параллакс эффект
+                                                <small class="d-block text-muted">Объемный трехмерный вид</small>
                                             </label>
                                         </div>
                                     </div>
-                                    
-                                    <div class="mt-4">
-                                        <button type="submit" class="btn btn-primary">Сохранить настройки</button>
-                                        <button type="button" class="btn btn-outline-danger" onclick="exportData()">
-                                            <i class="bi bi-download me-1"></i>Экспорт данных
-                                        </button>
+                                </div>
+
+                                <!-- Effects Preview -->
+                                <div class="theme-details mt-4">
+                                    <h6 class="mb-3">Предпросмотр эффектов</h6>
+                                    <div class="position-relative overflow-hidden rounded p-4" style="height: 200px; background: var(--gradient-surface);">
+                                        <div class="glass p-3 rounded" style="max-width: 300px;">
+                                            <h6 class="mb-1">Стеклянная карточка</h6>
+                                            <p class="small mb-0">Пример применения стеклянного эффекта</p>
+                                        </div>
+                                        
+                                        <!-- Animated particles -->
+                                        <div class="position-absolute top-0 start-0 w-100 h-100" id="particlesPreview">
+                                            <!-- Particles will be generated by JavaScript -->
+                                        </div>
                                     </div>
-                                </form>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -605,10 +1105,435 @@
         </div>
     </div>
 
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Подтверждение</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="bi bi-palette display-1 text-primary mb-3"></i>
+                    <h4 class="mb-3">Тема будет применена</h4>
+                    <p class="text-muted mb-4">
+                        Выбранная тема оформления будет применена ко всем страницам портала:
+                        <br>
+                        <strong>Главная, Заявки, Мои данные, Финансы, Рабочее время</strong>
+                    </p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="button" class="btn btn-primary" onclick="confirmApplyTheme()">Применить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Settings JS -->
-    <script src="settings.js"></script>
+
+    <script>
+        // Global variables
+        let currentTheme = 'light';
+        let currentColor = '#2196f3';
+        let currentSettings = {};
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedSettings();
+            initThemeCards();
+            initNavigation();
+            updateCurrentThemePreview();
+            createParticles();
+        });
+
+        // Load saved settings from localStorage
+        function loadSavedSettings() {
+            const saved = localStorage.getItem('portal-theme-settings');
+            if (saved) {
+                currentSettings = JSON.parse(saved);
+                currentTheme = currentSettings.theme || 'light';
+                currentColor = currentSettings.color || '#2196f3';
+                
+                // Apply saved theme
+                applyThemeToPage(currentTheme, currentColor);
+                updateThemeSelection(currentTheme);
+                updateColorSelection(currentColor);
+                
+                // Update form controls
+                if (currentSettings.fontSize) {
+                    document.getElementById('fontSize').value = currentSettings.fontSize;
+                }
+                if (currentSettings.density) {
+                    document.getElementById('density').value = currentSettings.density;
+                }
+            }
+        }
+
+        // Initialize theme cards interaction
+        function initThemeCards() {
+            const cards = document.querySelectorAll('.theme-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const theme = this.dataset.theme;
+                    selectTheme(theme);
+                });
+            });
+        }
+
+        // Initialize navigation
+        function initNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link[data-bs-toggle="tab"]');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and panes
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    tabPanes.forEach(pane => pane.classList.remove('show', 'active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding pane
+                    const targetId = this.getAttribute('href');
+                    const targetPane = document.querySelector(targetId);
+                    if (targetPane) {
+                        targetPane.classList.add('show', 'active');
+                    }
+                });
+            });
+        }
+
+        // Select theme
+        function selectTheme(theme) {
+            currentTheme = theme;
+            
+            // Update active card
+            document.querySelectorAll('.theme-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.querySelector(`.theme-card[data-theme="${theme}"]`).classList.add('active');
+            
+            // Apply theme for preview
+            applyThemeToPage(theme, currentColor);
+            updateCurrentThemePreview();
+            
+            // Show notification for premium themes
+            if (['dark', 'forest', 'royal'].includes(theme)) {
+                showToast('Это премиум тема! Получите доступ ко всем функциям.', 'warning');
+            }
+        }
+
+        // Select accent color
+        function selectAccentColor(color) {
+            currentColor = color;
+            
+            // Update active color
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`.color-option[data-color="${color}"]`).classList.add('active');
+            
+            // Update custom color inputs
+            document.getElementById('customColor').value = color;
+            document.getElementById('colorHex').value = color;
+            
+            // Apply color for preview
+            applyThemeToPage(currentTheme, color);
+            updateCurrentThemePreview();
+        }
+
+        // Select custom color
+        function selectCustomColor(color) {
+            if (color.startsWith('#')) {
+                selectAccentColor(color);
+            } else {
+                selectAccentColor('#' + color);
+            }
+        }
+
+        // Apply theme to page (preview)
+        function applyThemeToPage(theme, color) {
+            document.documentElement.setAttribute('data-theme', theme);
+            
+            // Update CSS variable for primary color
+            document.documentElement.style.setProperty('--primary-500', color);
+            
+            // Calculate lighter and darker shades
+            const rgb = hexToRgb(color);
+            document.documentElement.style.setProperty('--primary-500-rgb', `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+        }
+
+        // Update theme selection UI
+        function updateThemeSelection(theme) {
+            document.querySelectorAll('.theme-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            const selectedCard = document.querySelector(`.theme-card[data-theme="${theme}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('active');
+            }
+        }
+
+        // Update color selection UI
+        function updateColorSelection(color) {
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            const selectedOption = document.querySelector(`.color-option[data-color="${color}"]`);
+            if (selectedOption) {
+                selectedOption.classList.add('active');
+            }
+        }
+
+        // Update current theme preview
+        function updateCurrentThemePreview() {
+            const preview = document.getElementById('currentThemePreview');
+            if (preview) {
+                preview.style.background = `linear-gradient(135deg, ${currentColor}20 0%, ${currentColor}40 100%)`;
+            }
+        }
+
+        // Show confirmation modal
+        function applyTheme() {
+            const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            modal.show();
+        }
+
+        // Confirm and apply theme
+        function confirmApplyTheme() {
+            // Save settings
+            currentSettings = {
+                theme: currentTheme,
+                color: currentColor,
+                fontSize: document.getElementById('fontSize').value,
+                density: document.getElementById('density').value,
+                borderRadius: document.getElementById('borderRadius').value,
+                shadows: document.getElementById('shadows').value,
+                animations: document.getElementById('animations').value,
+                transparency: document.getElementById('transparency').value,
+                glassEffect: document.getElementById('glassEffect').checked,
+                gradientBg: document.getElementById('gradientBg').checked,
+                particles: document.getElementById('particles').checked,
+                smoothScroll: document.getElementById('smoothScroll').checked,
+                hoverEffects: document.getElementById('hoverEffects').checked,
+                parallax: document.getElementById('parallax').checked,
+                appliedAt: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('portal-theme-settings', JSON.stringify(currentSettings));
+            
+            // Save for all pages
+            saveForAllPages(currentSettings);
+            
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmModal'));
+            modal.hide();
+            
+            // Show success message
+            showToast('Тема успешно применена ко всему порталу!', 'success');
+            
+            // Apply immediately
+            applyThemeToPage(currentTheme, currentColor);
+        }
+
+        // Save settings for all pages
+        function saveForAllPages(settings) {
+            // This would typically be a server call, but for demo we'll use localStorage
+            localStorage.setItem('global-theme-settings', JSON.stringify(settings));
+            
+            // You can add additional logic here to sync with server
+            console.log('Settings saved for all pages:', settings);
+        }
+
+        // Save and exit
+        function saveAndExit() {
+            confirmApplyTheme();
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        }
+
+        // Create particles for preview
+        function createParticles() {
+            const container = document.getElementById('particlesPreview');
+            if (!container) return;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 4 + 2}px;
+                    height: ${Math.random() * 4 + 2}px;
+                    background: ${currentColor};
+                    border-radius: 50%;
+                    opacity: ${Math.random() * 0.3 + 0.1};
+                    top: ${Math.random() * 100}%;
+                    left: ${Math.random() * 100}%;
+                    animation: float ${Math.random() * 10 + 10}s linear infinite;
+                `;
+                
+                // Add keyframes for floating animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes float {
+                        0% { transform: translate(0, 0) rotate(0deg); }
+                        25% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 50 - 25}px) rotate(90deg); }
+                        50% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 50 - 25}px) rotate(180deg); }
+                        75% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 50 - 25}px) rotate(270deg); }
+                        100% { transform: translate(0, 0) rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type} border-0`;
+            toast.style.cssText = 'position: fixed; bottom: 20px; right: 20px; z-index: 9999;';
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi ${type === 'success' ? 'bi-check-circle' : 'bi-info-circle'} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Initialize and show toast
+            const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+            bsToast.show();
+            
+            // Remove after hiding
+            toast.addEventListener('hidden.bs.toast', function() {
+                toast.remove();
+            });
+        }
+
+        // Utility function to convert hex to RGB
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : { r: 33, g: 150, b: 243 }; // Default blue
+        }
+
+        // Reset to default
+        function resetToDefault() {
+            if (confirm('Сбросить все настройки к значениям по умолчанию?')) {
+                localStorage.removeItem('portal-theme-settings');
+                localStorage.removeItem('global-theme-settings');
+                
+                selectTheme('light');
+                selectAccentColor('#2196f3');
+                
+                // Reset form controls
+                document.getElementById('fontSize').value = 'normal';
+                document.getElementById('density').value = 'normal';
+                document.getElementById('borderRadius').value = 'normal';
+                document.getElementById('shadows').value = 'subtle';
+                document.getElementById('animations').value = 'subtle';
+                document.getElementById('transparency').value = 'light';
+                
+                // Reset switches
+                document.getElementById('glassEffect').checked = true;
+                document.getElementById('gradientBg').checked = true;
+                document.getElementById('particles').checked = true;
+                document.getElementById('smoothScroll').checked = true;
+                document.getElementById('hoverEffects').checked = true;
+                document.getElementById('parallax').checked = false;
+                
+                applyThemeToPage('light', '#2196f3');
+                showToast('Настройки сброшены к значениям по умолчанию', 'info');
+            }
+        }
+
+        // Add reset button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const resetBtn = document.createElement('button');
+            resetBtn.className = 'btn btn-outline-danger';
+            resetBtn.innerHTML = '<i class="bi bi-arrow-counterclockwise me-2"></i>Сбросить всё';
+            resetBtn.onclick = resetToDefault;
+            
+            const header = document.querySelector('.d-flex.justify-content-between');
+            if (header) {
+                header.querySelector('.d-flex').appendChild(resetBtn);
+            }
+        });
+
+        // Handle form submissions
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showToast('Настройки сохранены', 'success');
+            });
+        });
+    </script>
+
+    <style>
+        /* Additional animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Add some animation delays for staggered loading */
+        .theme-card:nth-child(1) { animation-delay: 0.1s; }
+        .theme-card:nth-child(2) { animation-delay: 0.2s; }
+        .theme-card:nth-child(3) { animation-delay: 0.3s; }
+        .theme-card:nth-child(4) { animation-delay: 0.4s; }
+        .theme-card:nth-child(5) { animation-delay: 0.5s; }
+        .theme-card:nth-child(6) { animation-delay: 0.6s; }
+        .theme-card:nth-child(7) { animation-delay: 0.7s; }
+
+        /* Responsive improvements */
+        @media (max-width: 992px) {
+            .theme-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .theme-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .display-6 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .btn, .nav, .theme-card, .color-picker {
+                display: none !important;
+            }
+        }
+    </style>
 </body>
 </html>

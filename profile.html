@@ -389,7 +389,7 @@
         .save-btn {
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             border: none;
-            color: white;
+            color: white !important;
             font-weight: 500;
             padding: 12px 30px;
             border-radius: 8px;
@@ -399,6 +399,11 @@
         .save-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+            color: white !important;
+        }
+        
+        .save-btn i {
+            color: white !important;
         }
         
         .cancel-btn {
@@ -414,6 +419,35 @@
         .cancel-btn:hover {
             background: #e9ecef;
             color: #495057;
+        }
+        
+        /* Убедимся, что иконки в кнопке сохранить белые */
+        .save-btn .fas,
+        .save-btn .fa,
+        .save-btn i {
+            color: white !important;
+        }
+        
+        /* Для всех кнопок Сохранить изменения */
+        form .save-btn,
+        #personal-form .save-btn,
+        .tab-content .save-btn,
+        .action-buttons .save-btn {
+            color: white !important;
+        }
+        
+        form .save-btn:hover,
+        #personal-form .save-btn:hover,
+        .tab-content .save-btn:hover,
+        .action-buttons .save-btn:hover {
+            color: white !important;
+        }
+        
+        form .save-btn i,
+        #personal-form .save-btn i,
+        .tab-content .save-btn i,
+        .action-buttons .save-btn i {
+            color: white !important;
         }
         
         /* Уведомления */

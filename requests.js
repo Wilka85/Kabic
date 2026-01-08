@@ -334,7 +334,8 @@ class RequestsSystem {
             `;
         }
         
-        if (request.comments && request.comments.length > 0) {
+        if (request.comments && request.comments.length > 0) 
+        {
             additionalInfo += `
                 <div class="mb-3">
                     <strong>Комментарии:</strong>

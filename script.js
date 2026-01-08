@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('nav-requests').addEventListener('click', function(e) {
         e.preventDefault();
         loadSection('requests');
-    });
+    }); 
     
     // ... другие обработчики ...
 });

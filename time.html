@@ -10,6 +10,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SheetJS для экспорта в Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- jsPDF для экспорта в PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- html2canvas для создания скриншотов -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <!-- jsPDF-AutoTable для таблиц в PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
     <style>
         :root {
             --primary-color: #1e3c72;
@@ -433,6 +442,46 @@
             margin-left: auto;
         }
         
+        /* Модальное окно экспорта */
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .export-option {
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .export-option:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(30, 60, 114, 0.05);
+            transform: translateY(-3px);
+        }
+        
+        .export-option i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .export-option h5 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .export-option p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
         /* Быстрые заявки */
         .quick-requests {
             background: white;
@@ -479,6 +528,135 @@
             font-size: 2rem;
             margin-bottom: 10px;
             color: var(--primary-color);
+        }
+        
+        /* Стили для PDF экспорта */
+        .pdf-preview {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            padding: 20px;
+        }
+        
+        .pdf-preview-content {
+            background: white;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            padding: 20mm;
+            overflow-y: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .pdf-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1e3c72;
+        }
+        
+        .pdf-logo {
+            font-size: 24px;
+            color: #1e3c72;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .pdf-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .pdf-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .pdf-section {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pdf-section-title {
+            font-size: 16px;
+            color: #1e3c72;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            padding: 8px 10px;
+            border-radius: 4px;
+        }
+        
+        .pdf-stat-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .pdf-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .pdf-stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        
+        .pdf-table th {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .pdf-table td {
+            border: 1px solid #dee2e6;
+            padding: 6px 8px;
+        }
+        
+        .pdf-footer {
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .pdf-signature {
+            margin-top: 40px;
+            padding-top: 10px;
+            border-top: 1px solid #333;
+            width: 50%;
+            float: right;
+        }
+        
+        .pdf-page-number {
+            position: absolute;
+            bottom: 10mm;
+            right: 20mm;
+            font-size: 10px;
+            color: #666;
         }
         
         /* Адаптивность */
@@ -551,6 +729,10 @@
             }
             
             .request-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .export-options {
                 grid-template-columns: 1fr;
             }
         }
@@ -732,10 +914,11 @@
                 </select>
                 
                 <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="showComingSoon('Экспорт данных')">
+                    <!-- РАБОЧАЯ КНОПКА ЭКСПОРТА -->
+                    <button class="btn btn-primary" id="export-btn" data-bs-toggle="modal" data-bs-target="#exportModal">
                         <i class="fas fa-download me-2"></i> Экспорт
                     </button>
-                    <button class="btn btn-outline-primary" onclick="showComingSoon('Печать отчета')">
+                    <button class="btn btn-outline-primary" onclick="printReport()">
                         <i class="fas fa-print me-2"></i> Печать
                     </button>
                 </div>
@@ -812,7 +995,7 @@
         <div class="time-table-card">
             <h3>Детализация по дням</h3>
             <div class="table-responsive">
-                <table class="time-table">
+                <table class="time-table" id="time-table">
                     <thead>
                         <tr>
                             <th>Дата</th>
@@ -860,6 +1043,243 @@
                     <span>Корректировка</span>
                     <small class="text-muted mt-1">Исправление учета времени</small>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка для быстрого экспорта в PDF -->
+    <div class="position-fixed" style="bottom: 20px; right: 20px; z-index: 1000;">
+        <button class="btn btn-danger btn-lg rounded-circle shadow-lg" onclick="quickExportPDF()" 
+                title="Быстрый экспорт в PDF" data-bs-toggle="tooltip" data-bs-placement="left">
+            <i class="fas fa-file-pdf"></i>
+        </button>
+    </div>
+
+    <!-- Модальное окно экспорта -->
+    <div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exportModalLabel">
+                        <i class="fas fa-download me-2"></i>Экспорт отчета
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Выберите формат экспорта отчета о рабочем времени:</p>
+                    
+                    <div class="export-options">
+                        <div class="export-option" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <h5>Excel</h5>
+                            <p>Экспорт в формате XLSX для анализа в Excel</p>
+                        </div>
+                        
+                        <div class="export-option" onclick="exportToPDF()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h5>PDF</h5>
+                            <p>Создание PDF документа для печати и архива</p>
+                        </div>
+                        
+                        <div class="export-option" onclick="exportToCSV()">
+                            <i class="fas fa-file-csv"></i>
+                            <h5>CSV</h5>
+                            <p>Экспорт в текстовом формате для импорта в другие системы</p>
+                        </div>
+                        
+                        <div class="export-option" onclick="exportToImage()">
+                            <i class="fas fa-image"></i>
+                            <h5>Изображение</h5>
+                            <p>Сохранение отчета в формате PNG для презентаций</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6>Дополнительные настройки:</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeCharts" checked>
+                                    <label class="form-check-label" for="includeCharts">
+                                        Включить графики
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeCalendar" checked>
+                                    <label class="form-check-label" for="includeCalendar">
+                                        Включить календарь
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeStats" checked>
+                                    <label class="form-check-label" for="includeStats">
+                                        Включить статистику
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeTable" checked>
+                                    <label class="form-check-label" for="includeTable">
+                                        Включить таблицу
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="exportAllFormats()">
+                        <i class="fas fa-download me-1"></i>Экспортировать все
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview для PDF -->
+    <div class="pdf-preview" id="pdfPreview">
+        <div class="pdf-preview-content" id="pdfPreviewContent">
+            <!-- Контент будет сгенерирован динамически -->
+        </div>
+        <button class="btn btn-secondary position-absolute" style="top: 30px; right: 30px;" 
+                onclick="closePdfPreview()">
+            <i class="fas fa-times"></i> Закрыть
+        </button>
+        <button class="btn btn-primary position-absolute" style="top: 30px; right: 130px;" 
+                onclick="downloadPdfFromPreview()">
+            <i class="fas fa-download"></i> Скачать PDF
+        </button>
+    </div>
+
+    <!-- Модальное окно для расширенного экспорта в PDF -->
+    <div class="modal fade" id="pdfExportModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-file-pdf me-2"></i>Расширенный экспорт в PDF
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Заголовок отчета:</label>
+                                <input type="text" class="form-control" id="pdfTitle" 
+                                       value="Отчет о рабочем времени" placeholder="Введите заголовок">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Период отчета:</label>
+                                <input type="text" class="form-control" id="pdfPeriod" 
+                                       value="Апрель 2024" placeholder="Укажите период">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Формат страницы:</label>
+                                <select class="form-select" id="pdfPageSize">
+                                    <option value="a4">A4 (210×297 мм)</option>
+                                    <option value="letter">Letter (216×279 мм)</option>
+                                    <option value="legal">Legal (216×356 мм)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Ориентация:</label>
+                                <select class="form-select" id="pdfOrientation">
+                                    <option value="portrait">Портретная</option>
+                                    <option value="landscape">Альбомная</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Размер шрифта:</label>
+                                <select class="form-select" id="pdfFontSize">
+                                    <option value="10">Мелкий (10px)</option>
+                                    <option value="12" selected>Стандартный (12px)</option>
+                                    <option value="14">Крупный (14px)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Качество:</label>
+                                <select class="form-select" id="pdfQuality">
+                                    <option value="low">Низкое (быстрее)</option>
+                                    <option value="medium" selected>Среднее</option>
+                                    <option value="high">Высокое (медленнее)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Включить разделы:</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="pdfIncludeHeader" checked>
+                                    <label class="form-check-label" for="pdfIncludeHeader">
+                                        Заголовок и шапка
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="pdfIncludeStats" checked>
+                                    <label class="form-check-label" for="pdfIncludeStats">
+                                        Статистику
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="pdfIncludeCalendar" checked>
+                                    <label class="form-check-label" for="pdfIncludeCalendar">
+                                        Календарь
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="pdfIncludeCharts" checked>
+                                    <label class="form-check-label" for="pdfIncludeCharts">
+                                        Графики
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="pdfIncludeTable" checked>
+                                    <label class="form-check-label" for="pdfIncludeTable">
+                                        Таблицу детализации
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="pdfIncludeFooter" checked>
+                                    <label class="form-check-label" for="pdfIncludeFooter">
+                                        Подпись и печать
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Для предварительного просмотра нажмите "Предпросмотр PDF". 
+                        Для скачивания - "Экспортировать в PDF".
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-info" onclick="previewPDF()">
+                        <i class="fas fa-eye me-1"></i>Предпросмотр PDF
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="advancedExportPDF()">
+                        <i class="fas fa-file-pdf me-1"></i>Экспортировать в PDF
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -941,6 +1361,922 @@
                 '2024-04-30': { in: '09:00', out: '18:00' }
             }
         };
+
+        // ==================== ФУНКЦИИ ЭКСПОРТА ====================
+        
+        // Экспорт в Excel
+        function exportToExcel() {
+            try {
+                // Создаем данные для экспорта
+                const exportData = timeData.days.map(day => {
+                    const schedule = timeData.schedule[day.date] || { in: '-', out: '-' };
+                    return {
+                        'Дата': day.date,
+                        'День недели': new Date(day.date).toLocaleDateString('ru-RU', { weekday: 'short' }),
+                        'Приход': schedule.in,
+                        'Уход': schedule.out,
+                        'Отработано (ч)': day.worked,
+                        'Норма (ч)': 8,
+                        'Сверхурочные (ч)': day.overtime,
+                        'Статус': getStatusText(day.status),
+                        'Комментарий': day.comment || '-'
+                    };
+                });
+
+                // Добавляем итоговую строку
+                const totalWorked = timeData.days.reduce((sum, day) => sum + day.worked, 0);
+                const totalOvertime = timeData.days.reduce((sum, day) => sum + day.overtime, 0);
+                
+                exportData.push({
+                    'Дата': 'ИТОГО',
+                    'День недели': '',
+                    'Приход': '',
+                    'Уход': '',
+                    'Отработано (ч)': totalWorked,
+                    'Норма (ч)': timeData.days.length * 8,
+                    'Сверхурочные (ч)': totalOvertime,
+                    'Статус': '',
+                    'Комментарий': ''
+                });
+
+                // Создаем новую книгу Excel
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.json_to_sheet(exportData);
+                
+                // Добавляем заголовок
+                XLSX.utils.sheet_add_aoa(ws, [["Отчет о рабочем времени", "", "", "", "", "", "", "", ""]], { origin: -1 });
+                XLSX.utils.sheet_add_aoa(ws, [["Период: Апрель 2024", "", "", "", "", "", "", "", ""]], { origin: -1 });
+                XLSX.utils.sheet_add_aoa(ws, [["Дата формирования: " + new Date().toLocaleDateString('ru-RU')]], { origin: -1 });
+                
+                // Добавляем статистику
+                XLSX.utils.sheet_add_aoa(ws, [["", "", "", "", "", "", "", "", ""]], { origin: -1 });
+                XLSX.utils.sheet_add_aoa(ws, [["Статистика", "", "", "", "", "", "", "", ""]], { origin: -1 });
+                XLSX.utils.sheet_add_aoa(ws, [
+                    ["Отработано часов:", totalWorked],
+                    ["Сверхурочные часы:", totalOvertime],
+                    ["Выполнение нормы:", Math.round((totalWorked / (timeData.days.length * 8)) * 100) + "%"]
+                ], { origin: -1 });
+
+                XLSX.utils.book_append_sheet(wb, ws, "Рабочее время");
+
+                // Генерируем файл и скачиваем
+                const fileName = `отчет_рабочее_время_${new Date().toISOString().slice(0,10)}.xlsx`;
+                XLSX.writeFile(wb, fileName);
+                
+                showExportSuccess('Excel');
+                
+            } catch (error) {
+                console.error('Ошибка экспорта в Excel:', error);
+                alert('Произошла ошибка при экспорте в Excel. Пожалуйста, попробуйте еще раз.');
+            }
+        }
+
+        // Экспорт в PDF
+        function exportToPDF() {
+            // Закрываем основное модальное окно экспорта
+            const exportModal = bootstrap.Modal.getInstance(document.getElementById('exportModal'));
+            if (exportModal) {
+                exportModal.hide();
+            }
+            
+            // Открываем расширенное модальное окно для PDF
+            setTimeout(() => {
+                openAdvancedPDFExport();
+            }, 300);
+        }
+
+        // Экспорт в CSV
+        function exportToCSV() {
+            try {
+                let csvContent = "data:text/csv;charset=utf-8,";
+                
+                // Заголовок
+                csvContent += "Отчет о рабочем времени\r\n";
+                csvContent += "Период: Апрель 2024\r\n";
+                csvContent += "Дата формирования: " + new Date().toLocaleDateString('ru-RU') + "\r\n\r\n";
+                
+                // Заголовки столбцов
+                csvContent += "Дата,День недели,Приход,Уход,Отработано (ч),Норма (ч),Сверхурочные (ч),Статус,Комментарий\r\n";
+                
+                // Данные
+                timeData.days.forEach(day => {
+                    const schedule = timeData.schedule[day.date] || { in: '-', out: '-' };
+                    const dayOfWeek = new Date(day.date).toLocaleDateString('ru-RU', { weekday: 'short' });
+                    const row = [
+                        day.date,
+                        dayOfWeek,
+                        schedule.in,
+                        schedule.out,
+                        day.worked,
+                        8,
+                        day.overtime,
+                        getStatusText(day.status),
+                        (day.comment || '-').replace(/,/g, ';')
+                    ].join(',');
+                    csvContent += row + "\r\n";
+                });
+                
+                // Итоги
+                const totalWorked = timeData.days.reduce((sum, day) => sum + day.worked, 0);
+                const totalOvertime = timeData.days.reduce((sum, day) => sum + day.overtime, 0);
+                
+                csvContent += "\r\nИтого, , , ," + totalWorked + "," + (timeData.days.length * 8) + "," + totalOvertime + ",,\r\n";
+                
+                // Создаем ссылку для скачивания
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", `отчет_рабочее_время_${new Date().toISOString().slice(0,10)}.csv`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showExportSuccess('CSV');
+                
+            } catch (error) {
+                console.error('Ошибка экспорта в CSV:', error);
+                alert('Произошла ошибка при экспорте в CSV. Пожалуйста, попробуйте еще раз.');
+            }
+        }
+
+        // Экспорт в изображение
+        function exportToImage() {
+            try {
+                // Создаем контейнер для экспорта
+                const exportContainer = document.createElement('div');
+                exportContainer.style.backgroundColor = 'white';
+                exportContainer.style.padding = '20px';
+                exportContainer.style.maxWidth = '800px';
+                
+                // Копируем нужные элементы
+                const header = document.querySelector('.page-header').cloneNode(true);
+                const stats = document.querySelector('.time-stats').cloneNode(true);
+                const calendar = document.querySelector('.time-calendar').cloneNode(true);
+                const table = document.querySelector('.time-table-card').cloneNode(true);
+                
+                exportContainer.appendChild(header);
+                exportContainer.appendChild(stats);
+                exportContainer.appendChild(calendar);
+                exportContainer.appendChild(table);
+                
+                // Добавляем подпись
+                const footer = document.createElement('div');
+                footer.style.marginTop = '20px';
+                footer.style.paddingTop = '20px';
+                footer.style.borderTop = '1px solid #ccc';
+                footer.innerHTML = `
+                    <p>Отчет сформирован: ${new Date().toLocaleDateString('ru-RU')} ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</p>
+                    <p>Система учета рабочего времени</p>
+                `;
+                exportContainer.appendChild(footer);
+                
+                // Временно добавляем на страницу
+                document.body.appendChild(exportContainer);
+                exportContainer.style.position = 'absolute';
+                exportContainer.style.left = '-9999px';
+                
+                // Создаем изображение
+                html2canvas(exportContainer, {
+                    scale: 2,
+                    backgroundColor: '#ffffff',
+                    useCORS: true
+                }).then(canvas => {
+                    // Удаляем временный контейнер
+                    document.body.removeChild(exportContainer);
+                    
+                    // Создаем ссылку для скачивания
+                    const link = document.createElement('a');
+                    link.download = `отчет_рабочее_время_${new Date().toISOString().slice(0,10)}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    
+                    showExportSuccess('изображение');
+                });
+                
+            } catch (error) {
+                console.error('Ошибка экспорта в изображение:', error);
+                alert('Произошла ошибка при экспорте в изображение. Пожалуйста, попробуйте еще раз.');
+            }
+        }
+
+        // Экспорт во всех форматах
+        function exportAllFormats() {
+            if (confirm('Выполнить экспорт во всех форматах (Excel, PDF, CSV, Изображение)?')) {
+                exportToExcel();
+                setTimeout(() => quickExportPDF(), 1000);
+                setTimeout(() => exportToCSV(), 2000);
+                setTimeout(() => exportToImage(), 3000);
+            }
+        }
+
+        // Печать отчета
+        function printReport() {
+            // Создаем стили для печати
+            const printStyles = `
+                <style>
+                    @media print {
+                        .navbar, .filters-section, .action-buttons, .request-buttons, 
+                        .quick-requests, .modal, .breadcrumb {
+                            display: none !important;
+                        }
+                        
+                        .main-container {
+                            max-width: 100% !important;
+                            padding: 0 !important;
+                            margin: 0 !important;
+                        }
+                        
+                        .page-header, .time-stats, .time-calendar, 
+                        .chart-card, .time-table-card {
+                            box-shadow: none !important;
+                            border: 1px solid #ddd !important;
+                            margin-bottom: 15px !important;
+                            break-inside: avoid;
+                        }
+                        
+                        body {
+                            font-size: 12px !important;
+                            color: #000 !important;
+                            background: white !important;
+                        }
+                        
+                        h1, h2, h3, h4, h5, h6 {
+                            color: #000 !important;
+                        }
+                        
+                        .chart-container {
+                            height: 200px !important;
+                        }
+                        
+                        .time-table {
+                            font-size: 11px !important;
+                        }
+                        
+                        .time-table th, .time-table td {
+                            padding: 6px 8px !important;
+                        }
+                        
+                        @page {
+                            margin: 1cm;
+                        }
+                    }
+                </style>
+            `;
+            
+            // Добавляем стили
+            const styleSheet = document.createElement("style");
+            styleSheet.innerText = printStyles;
+            document.head.appendChild(styleSheet);
+            
+            // Печатаем
+            window.print();
+            
+            // Удаляем стили после печати
+            setTimeout(() => {
+                document.head.removeChild(styleSheet);
+            }, 100);
+        }
+
+        // Показать сообщение об успешном экспорте
+        function showExportSuccess(format) {
+            // Показываем уведомление
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.minWidth = '300px';
+            alertDiv.innerHTML = `
+                <i class="fas fa-check-circle me-2"></i>
+                <strong>Отчет успешно экспортирован!</strong>
+                <p class="mb-0">Формат: ${format}<br>Файл сохранен в загрузках</p>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Автоматически скрываем через 5 секунд
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // ==================== УЛУЧШЕННЫЕ ФУНКЦИИ ДЛЯ PDF ЭКСПОРТА ====================
+        
+        // Быстрый экспорт в PDF (одной кнопкой)
+        function quickExportPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Основные данные пользователя
+            const userData = getUserData();
+            const totalWorked = calculateTotalWorked();
+            const totalOvertime = calculateTotalOvertime();
+            
+            // Заголовок отчета
+            doc.setFontSize(20);
+            doc.setTextColor(30, 60, 114);
+            doc.text('ОТЧЕТ О РАБОЧЕМ ВРЕМЕНИ', 105, 20, { align: 'center' });
+            
+            // Подзаголовок
+            doc.setFontSize(12);
+            doc.setTextColor(100, 100, 100);
+            doc.text('Апрель 2024', 105, 30, { align: 'center' });
+            
+            // Информация о сотруднике
+            doc.setFontSize(10);
+            doc.text(`Сотрудник: ${userData.fullname || 'Не указано'}`, 20, 45);
+            doc.text(`Табельный номер: ${userData.employeeNumber || 'Не указан'}`, 20, 52);
+            doc.text(`Отдел: ${userData.department || 'Не указан'}`, 20, 59);
+            doc.text(`Должность: ${userData.position || 'Не указана'}`, 20, 66);
+            
+            doc.text('Дата формирования:', 150, 45);
+            doc.text(new Date().toLocaleDateString('ru-RU'), 150, 52);
+            doc.text('Время формирования:', 150, 59);
+            doc.text(new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), 150, 66);
+            
+            // Линия разделитель
+            doc.setDrawColor(200, 200, 200);
+            doc.line(20, 70, 190, 70);
+            
+            // Статистика
+            doc.setFontSize(14);
+            doc.setTextColor(30, 60, 114);
+            doc.text('СТАТИСТИКА РАБОЧЕГО ВРЕМЕНИ', 20, 80);
+            
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            
+            // Статистика в виде таблицы
+            const statsData = [
+                ['Показатель', 'Значение', '% от нормы'],
+                ['Отработано часов', `${totalWorked} ч`, `${Math.round((totalWorked / (timeData.days.length * 8)) * 100)}%`],
+                ['Норма часов', `${timeData.days.length * 8} ч`, '100%'],
+                ['Сверхурочные', `${totalOvertime} ч`, `${Math.round((totalOvertime / (timeData.days.length * 8)) * 100)}%`],
+                ['Дни работы', timeData.days.filter(d => d.status === 'worked' || d.status === 'overtime' || d.status === 'late').length, ''],
+                ['Отпуск', timeData.days.filter(d => d.status === 'vacation').length, ''],
+                ['Больничный', timeData.days.filter(d => d.status === 'sick').length, '']
+            ];
+            
+            doc.autoTable({
+                startY: 85,
+                head: [statsData[0]],
+                body: statsData.slice(1),
+                theme: 'grid',
+                headStyles: { fillColor: [30, 60, 114], textColor: [255, 255, 255] },
+                alternateRowStyles: { fillColor: [245, 245, 245] },
+                margin: { left: 20, right: 20 }
+            });
+            
+            // Детализация по дням
+            let finalY = doc.lastAutoTable.finalY + 15;
+            
+            if (finalY > 250) {
+                doc.addPage();
+                finalY = 20;
+            }
+            
+            doc.setFontSize(14);
+            doc.setTextColor(30, 60, 114);
+            doc.text('ДЕТАЛИЗАЦИЯ ПО ДНЯМ', 20, finalY);
+            finalY += 10;
+            
+            // Подготовка данных для таблицы
+            const tableData = timeData.days.map(day => {
+                const schedule = timeData.schedule[day.date] || { in: '-', out: '-' };
+                const date = new Date(day.date);
+                const dayName = date.toLocaleDateString('ru-RU', { weekday: 'short' });
+                
+                return [
+                    day.date,
+                    dayName,
+                    schedule.in,
+                    schedule.out,
+                    day.worked.toString(),
+                    '8',
+                    day.overtime.toString(),
+                    getStatusText(day.status),
+                    day.comment || '-'
+                ];
+            });
+            
+            doc.autoTable({
+                startY: finalY,
+                head: [['Дата', 'День', 'Приход', 'Уход', 'Отраб.', 'Норма', 'Сверх.', 'Статус', 'Комментарий']],
+                body: tableData,
+                theme: 'grid',
+                headStyles: { fillColor: [30, 60, 114], textColor: [255, 255, 255], fontSize: 8 },
+                bodyStyles: { fontSize: 8 },
+                alternateRowStyles: { fillColor: [245, 245, 245] },
+                margin: { left: 20, right: 20 },
+                styles: { overflow: 'linebreak', cellWidth: 'wrap' },
+                columnStyles: {
+                    0: { cellWidth: 25 },
+                    1: { cellWidth: 15 },
+                    2: { cellWidth: 20 },
+                    3: { cellWidth: 20 },
+                    4: { cellWidth: 15 },
+                    5: { cellWidth: 15 },
+                    6: { cellWidth: 15 },
+                    7: { cellWidth: 20 },
+                    8: { cellWidth: 30 }
+                }
+            });
+            
+            // Итоговая информация
+            finalY = doc.lastAutoTable.finalY + 15;
+            
+            if (finalY > 250) {
+                doc.addPage();
+                finalY = 20;
+            }
+            
+            doc.setFontSize(12);
+            doc.setTextColor(30, 60, 114);
+            doc.text('ИТОГИ И ВЫВОДЫ', 20, finalY);
+            finalY += 10;
+            
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            
+            const conclusions = [
+                `1. Общее количество отработанных часов: ${totalWorked}`,
+                `2. Сверхурочная работа: ${totalOvertime} часов`,
+                `3. Выполнение нормы: ${Math.round((totalWorked / (timeData.days.length * 8)) * 100)}%`,
+                `4. Количество рабочих дней: ${timeData.days.filter(d => d.status === 'worked' || d.status === 'overtime' || d.status === 'late').length}`,
+                `5. Отпускные дни: ${timeData.days.filter(d => d.status === 'vacation').length}`,
+                `6. Дни больничного: ${timeData.days.filter(d => d.status === 'sick').length}`
+            ];
+            
+            conclusions.forEach((conclusion, index) => {
+                doc.text(conclusion, 25, finalY + (index * 6));
+            });
+            
+            finalY += conclusions.length * 6 + 15;
+            
+            // Подпись
+            doc.setDrawColor(0, 0, 0);
+            doc.line(120, finalY, 180, finalY);
+            doc.text('Подпись сотрудника:', 120, finalY + 10);
+            
+            doc.line(30, finalY, 90, finalY);
+            doc.text('Подпись руководителя:', 30, finalY + 10);
+            
+            // Номер страницы
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(8);
+                doc.setTextColor(150, 150, 150);
+                doc.text(`Страница ${i} из ${pageCount}`, 105, 287, { align: 'center' });
+                doc.text(`Отчет сформирован: ${new Date().toLocaleDateString('ru-RU')}`, 105, 292, { align: 'center' });
+            }
+            
+            // Сохраняем файл
+            const fileName = `отчет_рабочее_время_${userData.employeeNumber || 'сотрудника'}_${new Date().toISOString().slice(0,10)}.pdf`;
+            doc.save(fileName);
+            
+            showExportSuccess('PDF (быстрый экспорт)');
+        }
+
+        // Функция для открытия модального окна расширенного экспорта PDF
+        function openAdvancedPDFExport() {
+            const modal = new bootstrap.Modal(document.getElementById('pdfExportModal'));
+            modal.show();
+        }
+
+        // Расширенный экспорт в PDF с настройками
+        function advancedExportPDF() {
+            const { jsPDF } = window.jspdf;
+            
+            // Получаем настройки из формы
+            const title = document.getElementById('pdfTitle').value;
+            const period = document.getElementById('pdfPeriod').value;
+            const pageSize = document.getElementById('pdfPageSize').value;
+            const orientation = document.getElementById('pdfOrientation').value;
+            const fontSize = parseInt(document.getElementById('pdfFontSize').value);
+            const quality = document.getElementById('pdfQuality').value;
+            
+            const includeHeader = document.getElementById('pdfIncludeHeader').checked;
+            const includeStats = document.getElementById('pdfIncludeStats').checked;
+            const includeCalendar = document.getElementById('pdfIncludeCalendar').checked;
+            const includeCharts = document.getElementById('pdfIncludeCharts').checked;
+            const includeTable = document.getElementById('pdfIncludeTable').checked;
+            const includeFooter = document.getElementById('pdfIncludeFooter').checked;
+            
+            // Создаем PDF с учетом настроек
+            const doc = new jsPDF({
+                orientation: orientation,
+                unit: 'mm',
+                format: pageSize,
+                compress: quality === 'high'
+            });
+            
+            const userData = getUserData();
+            let yPos = 20;
+            
+            // Заголовок
+            if (includeHeader) {
+                doc.setFontSize(20);
+                doc.setTextColor(30, 60, 114);
+                doc.text(title.toUpperCase(), 105, yPos, { align: 'center' });
+                yPos += 10;
+                
+                doc.setFontSize(14);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Период: ${period}`, 105, yPos, { align: 'center' });
+                yPos += 15;
+                
+                // Информация о сотруднике
+                doc.setFontSize(fontSize);
+                doc.setTextColor(0, 0, 0);
+                doc.text(`Сотрудник: ${userData.fullname || 'Не указано'}`, 20, yPos);
+                doc.text(`Табельный: ${userData.employeeNumber || 'Не указан'}`, 100, yPos);
+                doc.text(`Должность: ${userData.position || 'Не указана'}`, 150, yPos);
+                yPos += 10;
+                
+                doc.text(`Отдел: ${userData.department || 'Не указан'}`, 20, yPos);
+                doc.text(`Дата формирования: ${new Date().toLocaleDateString('ru-RU')}`, 100, yPos);
+                doc.text(new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), 150, yPos);
+                yPos += 15;
+                
+                // Разделительная линия
+                doc.setDrawColor(200, 200, 200);
+                doc.line(20, yPos, doc.internal.pageSize.width - 20, yPos);
+                yPos += 10;
+            }
+            
+            // Статистика
+            if (includeStats) {
+                const stats = generateStatistics();
+                
+                doc.setFontSize(16);
+                doc.setTextColor(30, 60, 114);
+                doc.text('СТАТИСТИКА', 20, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(fontSize);
+                doc.setTextColor(0, 0, 0);
+                
+                // Статистика в виде таблицы
+                const statsTable = [
+                    ['Показатель', 'Значение', 'Процент'],
+                    ['Отработано часов', `${stats.totalWorked} ч`, `${stats.completionRate}%`],
+                    ['Норма часов', `${stats.normHours} ч`, '100%'],
+                    ['Сверхурочные', `${stats.totalOvertime} ч`, `${stats.overtimePercentage}%`],
+                    ['Рабочие дни', stats.workedDays, `${stats.workedDaysPercentage}%`],
+                    ['Отпуск', stats.vacationDays, `${stats.vacationPercentage}%`],
+                    ['Больничный', stats.sickDays, `${stats.sickPercentage}%`]
+                ];
+                
+                doc.autoTable({
+                    startY: yPos,
+                    head: [statsTable[0]],
+                    body: statsTable.slice(1),
+                    theme: 'grid',
+                    headStyles: { 
+                        fillColor: [30, 60, 114], 
+                        textColor: [255, 255, 255],
+                        fontSize: fontSize - 1
+                    },
+                    bodyStyles: { fontSize: fontSize - 1 },
+                    alternateRowStyles: { fillColor: [245, 245, 245] },
+                    margin: { left: 20, right: 20 }
+                });
+                
+                yPos = doc.lastAutoTable.finalY + 10;
+            }
+            
+            // Детализация по дням
+            if (includeTable) {
+                doc.setFontSize(16);
+                doc.setTextColor(30, 60, 114);
+                doc.text('ДЕТАЛИЗАЦИЯ РАБОЧЕГО ВРЕМЕНИ ПО ДНЯМ', 20, yPos);
+                yPos += 10;
+                
+                const tableData = prepareTableData();
+                
+                doc.autoTable({
+                    startY: yPos,
+                    head: [['Дата', 'День', 'Приход', 'Уход', 'Отраб.', 'Норма', 'Сверх.', 'Статус', 'Комментарий']],
+                    body: tableData,
+                    theme: 'grid',
+                    headStyles: { 
+                        fillColor: [30, 60, 114], 
+                        textColor: [255, 255, 255],
+                        fontSize: fontSize - 2 
+                    },
+                    bodyStyles: { fontSize: fontSize - 2 },
+                    alternateRowStyles: { fillColor: [245, 245, 245] },
+                    margin: { left: 20, right: 20 },
+                    styles: { overflow: 'linebreak' },
+                    columnStyles: {
+                        0: { cellWidth: 22 },
+                        1: { cellWidth: 15 },
+                        2: { cellWidth: 18 },
+                        3: { cellWidth: 18 },
+                        4: { cellWidth: 15 },
+                        5: { cellWidth: 15 },
+                        6: { cellWidth: 15 },
+                        7: { cellWidth: 20 },
+                        8: { cellWidth: 40 }
+                    }
+                });
+                
+                yPos = doc.lastAutoTable.finalY + 10;
+            }
+            
+            // Подпись и печать
+            if (includeFooter) {
+                // Проверяем, достаточно ли места для подписи
+                if (yPos > doc.internal.pageSize.height - 50) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                
+                doc.setFontSize(12);
+                doc.setTextColor(30, 60, 114);
+                doc.text('ПОДПИСИ И УТВЕРЖДЕНИЕ', 105, yPos, { align: 'center' });
+                yPos += 20;
+                
+                doc.setFontSize(fontSize);
+                doc.setTextColor(0, 0, 0);
+                
+                // Подпись сотрудника
+                doc.text('Сотрудник:', 30, yPos);
+                doc.setDrawColor(0, 0, 0);
+                doc.line(70, yPos, 140, yPos);
+                doc.text(userData.fullname || '_________________', 105, yPos + 10, { align: 'center' });
+                doc.text('(подпись)', 105, yPos + 16, { align: 'center' });
+                
+                // Подпись руководителя
+                doc.text('Руководитель:', 30, yPos + 40);
+                doc.line(70, yPos + 40, 140, yPos + 40);
+                doc.text('_________________', 105, yPos + 50, { align: 'center' });
+                doc.text('(подпись)', 105, yPos + 56, { align: 'center' });
+                
+                // Дата утверждения
+                doc.text('Дата утверждения:', 30, yPos + 80);
+                doc.line(70, yPos + 80, 140, yPos + 80);
+                doc.text(new Date().toLocaleDateString('ru-RU'), 105, yPos + 90, { align: 'center' });
+            }
+            
+            // Нумерация страниц
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(8);
+                doc.setTextColor(150, 150, 150);
+                doc.text(`Страница ${i} из ${pageCount}`, 105, doc.internal.pageSize.height - 10, { align: 'center' });
+            }
+            
+            // Закрываем модальное окно
+            const modal = bootstrap.Modal.getInstance(document.getElementById('pdfExportModal'));
+            if (modal) {
+                modal.hide();
+            }
+            
+            // Сохраняем файл
+            const fileName = `${title.toLowerCase().replace(/ /g, '_')}_${userData.employeeNumber || 'сотрудника'}_${new Date().toISOString().slice(0,10)}.pdf`;
+            doc.save(fileName);
+            
+            showExportSuccess('PDF (расширенный экспорт)');
+        }
+
+        // Предпросмотр PDF
+        function previewPDF() {
+            // Создаем HTML для предпросмотра
+            const previewContent = document.getElementById('pdfPreviewContent');
+            const userData = getUserData();
+            const stats = generateStatistics();
+            
+            let html = `
+                <div class="pdf-header">
+                    <div class="pdf-logo">📊 ОТЧЕТ О РАБОЧЕМ ВРЕМЕНИ</div>
+                    <div class="pdf-title">${document.getElementById('pdfTitle').value}</div>
+                    <div class="pdf-subtitle">Период: ${document.getElementById('pdfPeriod').value}</div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Информация о сотруднике</div>
+                    <div class="row">
+                        <div class="col-6">
+                            <p><strong>Сотрудник:</strong> ${userData.fullname || 'Не указано'}</p>
+                            <p><strong>Табельный номер:</strong> ${userData.employeeNumber || 'Не указан'}</p>
+                        </div>
+                        <div class="col-6">
+                            <p><strong>Должность:</strong> ${userData.position || 'Не указана'}</p>
+                            <p><strong>Отдел:</strong> ${userData.department || 'Не указан'}</p>
+                        </div>
+                    </div>
+                    <p><strong>Дата формирования:</strong> ${new Date().toLocaleDateString('ru-RU')} ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</p>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Статистика рабочего времени</div>
+                    <div class="row">
+                        <div class="col-md-3 col-6">
+                            <div class="pdf-stat-card">
+                                <div class="pdf-stat-value">${stats.totalWorked}</div>
+                                <div class="pdf-stat-label">Отработано часов</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="pdf-stat-card">
+                                <div class="pdf-stat-value">${stats.completionRate}%</div>
+                                <div class="pdf-stat-label">Выполнение нормы</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="pdf-stat-card">
+                                <div class="pdf-stat-value">${stats.totalOvertime}</div>
+                                <div class="pdf-stat-label">Сверхурочные часы</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="pdf-stat-card">
+                                <div class="pdf-stat-value">${stats.workedDays}</div>
+                                <div class="pdf-stat-label">Рабочих дней</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Детализация по дням</div>
+                    <table class="pdf-table">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>День</th>
+                                <th>Приход</th>
+                                <th>Уход</th>
+                                <th>Отраб.</th>
+                                <th>Норма</th>
+                                <th>Сверх.</th>
+                                <th>Статус</th>
+                                <th>Комментарий</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            timeData.days.forEach(day => {
+                const schedule = timeData.schedule[day.date] || { in: '-', out: '-' };
+                const date = new Date(day.date);
+                const dayName = date.toLocaleDateString('ru-RU', { weekday: 'short' });
+                
+                html += `
+                    <tr>
+                        <td>${day.date}</td>
+                        <td>${dayName}</td>
+                        <td>${schedule.in}</td>
+                        <td>${schedule.out}</td>
+                        <td>${day.worked}ч</td>
+                        <td>8ч</td>
+                        <td>${day.overtime > 0 ? day.overtime + 'ч' : '-'}</td>
+                        <td>${getStatusText(day.status)}</td>
+                        <td>${day.comment || '-'}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">Итоги и выводы</div>
+                    <ul>
+                        <li>Общее количество отработанных часов: ${stats.totalWorked}</li>
+                        <li>Сверхурочная работа: ${stats.totalOvertime} часов</li>
+                        <li>Выполнение нормы: ${stats.completionRate}%</li>
+                        <li>Количество рабочих дней: ${stats.workedDays}</li>
+                        <li>Отпускные дни: ${stats.vacationDays}</li>
+                        <li>Дни больничного: ${stats.sickDays}</li>
+                    </ul>
+                </div>
+                
+                <div class="pdf-footer">
+                    <p>Отчет сформирован автоматически системой учета рабочего времени</p>
+                    <p>Дата печати: ${new Date().toLocaleDateString('ru-RU')}</p>
+                </div>
+                
+                <div class="pdf-signature">
+                    <p>________________________</p>
+                    <p>Подпись сотрудника</p>
+                </div>
+            `;
+            
+            previewContent.innerHTML = html;
+            
+            // Показываем окно предпросмотра
+            document.getElementById('pdfPreview').style.display = 'block';
+        }
+
+        // Закрыть предпросмотр PDF
+        function closePdfPreview() {
+            document.getElementById('pdfPreview').style.display = 'none';
+        }
+
+        // Скачать PDF из предпросмотра
+        function downloadPdfFromPreview() {
+            // Используем html2canvas для создания изображения из предпросмотра
+            html2canvas(document.getElementById('pdfPreviewContent'), {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                useCORS: true
+            }).then(canvas => {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 190;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                doc.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                
+                const fileName = `предпросмотр_отчета_${new Date().toISOString().slice(0,10)}.pdf`;
+                doc.save(fileName);
+                
+                closePdfPreview();
+                showExportSuccess('PDF (из предпросмотра)');
+            });
+        }
+
+        // Вспомогательные функции для PDF
+        function getUserData() {
+            try {
+                const authData = localStorage.getItem('employee_auth_data');
+                if (authData) {
+                    return JSON.parse(authData);
+                }
+            } catch (error) {
+                console.error('Ошибка получения данных пользователя:', error);
+            }
+            return {};
+        }
+
+        function calculateTotalWorked() {
+            return timeData.days.reduce((sum, day) => sum + day.worked, 0);
+        }
+
+        function calculateTotalOvertime() {
+            return timeData.days.reduce((sum, day) => sum + day.overtime, 0);
+        }
+
+        function generateStatistics() {
+            const totalWorked = calculateTotalWorked();
+            const totalOvertime = calculateTotalOvertime();
+            const normHours = timeData.days.length * 8;
+            const workedDays = timeData.days.filter(d => d.status === 'worked' || d.status === 'overtime' || d.status === 'late').length;
+            const vacationDays = timeData.days.filter(d => d.status === 'vacation').length;
+            const sickDays = timeData.days.filter(d => d.status === 'sick').length;
+            const totalDays = timeData.days.length;
+            
+            return {
+                totalWorked,
+                totalOvertime,
+                normHours,
+                workedDays,
+                vacationDays,
+                sickDays,
+                completionRate: Math.round((totalWorked / normHours) * 100),
+                overtimePercentage: Math.round((totalOvertime / normHours) * 100),
+                workedDaysPercentage: Math.round((workedDays / totalDays) * 100),
+                vacationPercentage: Math.round((vacationDays / totalDays) * 100),
+                sickPercentage: Math.round((sickDays / totalDays) * 100)
+            };
+        }
+
+        function prepareTableData() {
+            return timeData.days.map(day => {
+                const schedule = timeData.schedule[day.date] || { in: '-', out: '-' };
+                const date = new Date(day.date);
+                const dayName = date.toLocaleDateString('ru-RU', { weekday: 'short' });
+                
+                return [
+                    day.date,
+                    dayName,
+                    schedule.in,
+                    schedule.out,
+                    day.worked.toString(),
+                    '8',
+                    day.overtime.toString(),
+                    getStatusText(day.status),
+                    day.comment || '-'
+                ];
+            });
+        }
+
+        // ==================== ОСНОВНЫЕ ФУНКЦИИ СТРАНИЦЫ ====================
 
         // Функция показа сообщения
         function showComingSoon(feature) {
@@ -1467,7 +2803,13 @@
                 }
             });
             
-            console.log('Раздел "Рабочее время" загружен');
+            // Инициализация tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            console.log('Раздел "Рабочее время" загружен с расширенным экспортом PDF');
         });
     </script>
 </body>

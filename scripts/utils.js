@@ -175,13 +175,11 @@ class AppUtils {
         return mockData[endpoint] || null;
     }
 
-    // Валидация email
     static isValidEmail(email) {
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return re.test(email);
     }
 
-    // Валидация телефона (белорусский формат)
     static isValidPhone(phone) {
         const re = /^\+375\s?(29|33|44|25)\s?\d{3}\s?\d{2}\s?\d{2}$/;
         return re.test(phone);
